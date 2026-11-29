@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v50 · İkonlu Kartlar</title>
+<title>Goed Bezig v53 · İkonlu Kartlar</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -1872,6 +1872,9 @@ main {max-width:59rem;}
 @media(max-width:700px){.sr:not(.hide){grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="compact-card-tools">
+.sr .card-tools-inline{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;width:100%}
+.sr .card-tools-inline .card-tools-main,.sr .card-tools-inline .card-tools-extra{display:contents}
+
 .sr .card-tools-main,.sr .card-tools-extra{display:flex;flex-wrap:wrap;gap:4px;width:auto;margin:0}
 .sr .card-tools-main button,.sr .card-tools-extra button{position:relative;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
 .sr .card-tools-main button>span,.sr .card-tools-extra button>span{display:none}
@@ -1964,7 +1967,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="htop">
     <div>
       <div class="logo"><span class="brand-tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>Goed Bezig</div>
-      <div class="sub">Hollandaca kalıp çalışması · v50</div>
+      <div class="sub">Hollandaca kalıp çalışması · v53</div>
     </div>
     <div class="stats">
       <button class="pill profile-pill" id="active-profile-pill" onclick="showProfilePicker()" title="Profili değiştir"><svg class="ic"><use href="#i-user"/></svg> <span id="active-profile-name">—</span><span class="sync-indicator offline" id="sync-dot" title="Senkron durumu"></span></button>
@@ -3628,7 +3631,10 @@ function renderStudy(){
         var priorityName = {red:'Zorunlu',yellow:'Önemli',green:'Ekstra'}[r.prio];
         prioritySummary.innerHTML = ic('flag-gb') + '<span>Öncelik' + (priorityName ? ' · ' + priorityName : '') + '</span>';
         priority.append(prioritySummary, pw);
-        row.append(numD, contD, actionsWrap, tools, priority);
+        var inlineTools = document.createElement('div');
+        inlineTools.className = 'card-tools-inline';
+        inlineTools.append(actionsWrap, tools);
+        row.append(numD, contD, inlineTools, priority);
         slist.appendChild(row);
       });
     }
