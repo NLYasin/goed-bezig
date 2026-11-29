@@ -1870,6 +1870,9 @@ main {max-width:59rem;}
 @media(max-width:700px){.sr:not(.hide){grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="compact-card-tools">
+.sr .card-tools-inline{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.sr .card-tools-inline .card-tools-main,.sr .card-tools-inline .card-tools-extra{display:contents}
+
 .sr .card-tools-main,.sr .card-tools-extra{display:flex;flex-wrap:wrap;gap:4px;width:auto;margin:0}
 .sr .card-tools-main button,.sr .card-tools-extra button{position:relative;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
 .sr .card-tools-main button>span,.sr .card-tools-extra button>span{display:none}
@@ -3488,7 +3491,10 @@ function renderStudy(){
         var priorityName = {red:'Zorunlu',yellow:'Önemli',green:'Ekstra'}[r.prio];
         prioritySummary.innerHTML = ic('flag-gb') + '<span>Öncelik' + (priorityName ? ' · ' + priorityName : '') + '</span>';
         priority.append(prioritySummary, pw);
-        row.append(numD, contD, actionsWrap, tools, priority);
+        var inlineTools = document.createElement('div');
+        inlineTools.className = 'card-tools-inline';
+        inlineTools.append(actionsWrap, tools);
+        row.append(numD, contD, inlineTools, priority);
         slist.appendChild(row);
       });
     }
