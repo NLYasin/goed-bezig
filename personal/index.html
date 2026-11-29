@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v51 Personal · İkonlu Kartlar</title>
+<title>Goed Bezig v54 Personal · İkonlu Kartlar</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -1870,6 +1870,9 @@ main {max-width:59rem;}
 @media(max-width:700px){.sr:not(.hide){grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="compact-card-tools">
+#gb-speak-due:not([hidden]),#tbg-speak:not([hidden]){background:#b91c1c;color:white;font-weight:800}
+#gb-speak-due[hidden],#tbg-speak[hidden]{display:none!important}
+
 .sr .card-tools-inline{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;grid-column:1/-1;width:100%;gap:4px;justify-content:flex-start;align-items:center}
 .sr .card-tools-inline>button{position:relative;display:inline-flex;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;align-items:center;justify-content:center;padding:0;margin:0;gap:0;opacity:1;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--muted)}
 .sr .card-tools-inline>button>span{display:none}
@@ -1964,7 +1967,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="htop">
     <div>
       <div class="logo"><span class="brand-tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>Goed Bezig</div>
-      <div class="sub">Hollandaca kalıp çalışması · v51 Personal</div>
+      <div class="sub">Hollandaca kalıp çalışması · v54 Personal</div>
     </div>
     <div class="stats">
       <button class="pill profile-pill" id="active-profile-pill" onclick="showProfilePicker()" title="Profili değiştir"><svg class="ic"><use href="#i-user"/></svg> <span id="active-profile-name">—</span></button>
@@ -1988,7 +1991,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <button type="button" data-gb-tab="progress" class="active" aria-current="page" onclick="gbNavigate('progress')"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Bugün</button>
   <button type="button" data-gb-tab="study" onclick="gbNavigate('study')"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Dersler</button>
   <button type="button" data-gb-tab="repeat" onclick="gbNavigate('repeat')"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Tekrar<span class="gb-nav-count" id="gb-due" hidden></span></button>
-  <button type="button" data-gb-tab="speak" onclick="gbNavigate('speak')"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg>Konuş</button>
+  <button type="button" data-gb-tab="speak" onclick="gbNavigate('speak')"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg>Konuş<span class="gb-nav-count" id="gb-speak-due" hidden></span></button>
   <button type="button" id="gb-more-btn" aria-expanded="false" aria-controls="gb-more-menu" onclick="gbToggleMore()"><svg class="ic" aria-hidden="true"><use href="#i-more-gb"/></svg>Diğer</button>
 </nav>
 <div class="gb-more-menu" id="gb-more-menu" hidden aria-label="Diğer bölümler">
@@ -6564,8 +6567,12 @@ function prodSlowKeys(n){
 
 function updateSpeakBadge(){
   var el = document.getElementById('tbg-speak');
-  if(!el) return;
-  try{ el.textContent = prodDueKeys().length; }catch(e){}
+  try{
+    var due = prodDueKeys().length;
+    if(el){el.textContent=due;el.hidden=due===0;}
+    var badge=document.getElementById('gb-speak-due');
+    if(badge){badge.hidden=due===0;badge.textContent=String(due);badge.setAttribute('aria-label',due+' zamanı gelen konuşma tekrarı');}
+  }catch(e){}
 }
 
 // ── Türkçe ipucu ─────────────────────────────────────────────────────────
@@ -7109,6 +7116,7 @@ function renderSpeak(){
   var dk = dateKey();
   var r = mainRemaining({});
   var due = r.due.length, fillN = r.fill.length;
+  updateSpeakBadge();
   var size = learnOpts.size;
   var dueIn = Math.min(due, size), fillIn = Math.min(fillN, size - dueIn);
   var todayN = (prodLog[dk] && prodLog[dk].n) || 0;
@@ -7136,7 +7144,7 @@ function renderSpeak(){
       var parts = [];
       if(dueIn) parts.push('<b>' + dueIn + '</b> tekrar');
       if(fillIn) parts.push('<b>' + fillIn + '</b> ' + fillLbl + ' kalıp');
-      h += '<div class="spk-hero-sub">Sıradaki tur: ' + parts.join(' + ') + (due > size ? '. Zamanı gelen tekrar sayısı ' + due + '.' : '.') + '</div>' +
+      h += '<div class="spk-hero-sub">Sıradaki tur: ' + parts.join(' + ') + (due > 0 ? '. Zamanı gelen tekrar sayısı ' + due + '.' : '.') + '</div>' +
            '<button class="prog-action-btn" onclick="startSpeakMain()">' + ic('microphone') + ' Başla (' + (dueIn + fillIn) + ' kart)</button>';
     } else {
       h += '<div class="spk-hero-sub">Zamanı gelen tekrar yok ve bu ayarda çalışılacak ' + fillLbl + ' kalıp kalmadı. Aşağıdaki tur ayarlarından "Hepsi"ni seçebilirsin.</div>';
