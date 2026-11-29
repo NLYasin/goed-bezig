@@ -1848,7 +1848,7 @@ main {max-width:59rem;}
 .sr:not(.hide){grid-template-columns:auto minmax(0,1fr);gap:.55rem .6rem}
 .sr .card-tools-main,.sr .card-tools-extra{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,4.2rem),1fr));gap:.35rem;width:min(100%,27rem)}
 .sr .card-tools-main{margin-top:.15rem}
-.sr .card-tools-main button,.sr .card-tools-extra button{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;box-sizing:border-box;width:100%;min-width:0;min-height:48px;height:auto;margin:0;padding:.35rem .15rem;opacity:1;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:.6rem;font:600 .78rem/1.22 var(--font-ui);letter-spacing:normal;white-space:normal;overflow-wrap:anywhere;text-align:center;cursor:pointer}
+.sr .card-tools-main button,.sr .card-tools-extra button,.sr .card-tools-inline button{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;box-sizing:border-box;width:100%;min-width:0;min-height:48px;height:auto;margin:0;padding:.35rem .15rem;opacity:1;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:.6rem;font:600 .78rem/1.22 var(--font-ui);letter-spacing:normal;white-space:normal;overflow-wrap:anywhere;text-align:center;cursor:pointer}
 .sr .card-tools-main button.row-work{background:var(--focus-tint);border-color:var(--focus-rule);color:var(--accent)}
 .sr .card-tools-main button.cbtn{color:var(--green)}
 .sr .card-tools-main button.tbtn2{color:var(--red)}
@@ -1870,18 +1870,27 @@ main {max-width:59rem;}
 @media(max-width:700px){.sr:not(.hide){grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="compact-card-tools">
+.sr .card-tools-inline{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;grid-column:1/-1;width:100%;gap:4px;justify-content:flex-start;align-items:center}
+.sr .card-tools-inline>button{position:relative;display:inline-flex;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;align-items:center;justify-content:center;padding:0;margin:0;gap:0;opacity:1;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--muted)}
+.sr .card-tools-inline>button>span{display:none}
+.sr .card-tools-inline>button .ic{width:21px;height:21px;margin:0}
+.sr .card-tools-inline>button.row-work{background:var(--focus-tint);border-color:var(--focus-rule);color:var(--accent)}
+.sr .card-tools-inline>button.cbtn{color:var(--green)}
+.sr .card-tools-inline>button.tbtn2{color:var(--red)}
+.sr .card-tools-inline>button:is([aria-pressed=true],[aria-expanded=true],.playing){background:var(--focus-tint);color:var(--accent);border-color:var(--focus-rule)}
+
 .sr .card-tools-inline{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
 .sr .card-tools-inline .card-tools-main,.sr .card-tools-inline .card-tools-extra{display:contents}
 
 .sr .card-tools-main,.sr .card-tools-extra{display:flex;flex-wrap:wrap;gap:4px;width:auto;margin:0}
-.sr .card-tools-main button,.sr .card-tools-extra button{position:relative;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
+.sr .card-tools-main button,.sr .card-tools-extra button,.sr .card-tools-inline button{position:relative;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
 .sr .card-tools-main button>span,.sr .card-tools-extra button>span{display:none}
 .sr .card-tools-main button:focus-visible,.sr .card-tools-extra button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sr .card-tools-main button .ic,.sr .card-tools-extra button .ic{width:21px;height:21px}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
- var selector='.card-tools-main button,.card-tools-extra button', timer, target, tip, held=false;
+ var selector='.card-tools-main button,.card-tools-extra button,.card-tools-inline button', timer, target, tip, held=false;
  function hide(){if(tip){tip.remove();tip=null;}}
  function show(b){hide();var label=b.getAttribute('aria-label')||b.title||b.textContent.trim();if(!label)return;tip=document.createElement('div');tip.textContent=label;tip.setAttribute('role','tooltip');Object.assign(tip.style,{position:'fixed',zIndex:'99999',background:'#203653',color:'#fff',padding:'6px 10px',borderRadius:'7px',fontSize:'13px',pointerEvents:'none',maxWidth:'90vw'});document.body.append(tip);var r=b.getBoundingClientRect();tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-4,r.left+(r.width-tip.offsetWidth)/2))+'px';tip.style.top=Math.max(4,r.top-tip.offsetHeight-5)+'px';}
  document.addEventListener('pointerdown',function(e){target=e.target.closest(selector);held=false;if(target&&e.pointerType!=='mouse'){timer=setTimeout(function(){held=true;show(target)},500);}});
@@ -3493,7 +3502,9 @@ function renderStudy(){
         priority.append(prioritySummary, pw);
         var inlineTools = document.createElement('div');
         inlineTools.className = 'card-tools-inline';
-        inlineTools.append(actionsWrap, tools);
+        inlineTools.append(...Array.from(actionsWrap.children), ...Array.from(tools.children));
+        inlineTools.setAttribute('role','group');
+        inlineTools.setAttribute('aria-label','Cümle ve çalışma araçları');
         row.append(numD, contD, inlineTools, priority);
         slist.appendChild(row);
       });
