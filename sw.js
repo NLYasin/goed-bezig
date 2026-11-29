@@ -3,7 +3,7 @@
 // başarısız olursa (çevrimdışıysa) cache'den verir. Böylece ders/cümle
 // güncellemeleri her zaman en güncel haliyle gelir, eski cache asılı kalmaz.
 
-const CACHE_NAME = 'goed-bezig-v49-ikonlu-kartlar'; // her güncellemede bu numarayı artır
+const CACHE_NAME = 'goed-bezig-v50-kompakt-kartlar'; // her güncellemede bu numarayı artır
 const REMINDER_CACHE = 'gb-reminder';  // sayfa ile SW arasında hatırlatma ayarları
 const ASSETS = [
   './index.html',
@@ -41,7 +41,7 @@ self.addEventListener('activate', function(event) {
   event.waitUntil(
     caches.keys().then(function(keys) {
       return Promise.all(
-        keys.filter(function(key) { return key !== CACHE_NAME && key !== REMINDER_CACHE; })
+        keys.filter(function(key) { return key.startsWith('goed-bezig-') && !key.startsWith('goed-bezig-personal-') && key !== CACHE_NAME && key !== REMINDER_CACHE; })
             .map(function(key) { return caches.delete(key); })
       );
     })
