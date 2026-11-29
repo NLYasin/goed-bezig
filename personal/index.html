@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v50 Personal · İkonlu Kartlar</title>
+<title>Goed Bezig v51 Personal · İkonlu Kartlar</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -1952,7 +1952,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="htop">
     <div>
       <div class="logo"><span class="brand-tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>Goed Bezig</div>
-      <div class="sub">Hollandaca kalıp çalışması · v50 Personal</div>
+      <div class="sub">Hollandaca kalıp çalışması · v51 Personal</div>
     </div>
     <div class="stats">
       <button class="pill profile-pill" id="active-profile-pill" onclick="showProfilePicker()" title="Profili değiştir"><svg class="ic"><use href="#i-user"/></svg> <span id="active-profile-name">—</span></button>
@@ -4371,7 +4371,7 @@ function showTrPopup(nlText, trText, source){
 
 
 // ── EDGE TTS (birincil ses kaynağı — Cloudflare Worker üzerinden) ─────────
-var EDGE_TTS_URL = '';
+var EDGE_TTS_URL = 'https://goed-bezig-tts.nlyasineroglu.workers.dev/tts';
 var EDGE_TTS_VOICE = 'nl-NL-ColetteNeural';
 
 function speakNL(text, btn){
