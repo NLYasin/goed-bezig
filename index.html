@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v49 · İkonlu Kartlar</title>
+<title>Goed Bezig v50 · İkonlu Kartlar</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -1871,6 +1871,25 @@ main {max-width:59rem;}
 .sr :is(button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:700px){.sr:not(.hide){grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="compact-card-tools">
+.sr .card-tools-main,.sr .card-tools-extra{display:flex;flex-wrap:wrap;gap:4px;width:auto;margin:0}
+.sr .card-tools-main button,.sr .card-tools-extra button{position:relative;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
+.sr .card-tools-main button>span,.sr .card-tools-extra button>span{display:none}
+.sr .card-tools-main button:focus-visible,.sr .card-tools-extra button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr .card-tools-main button .ic,.sr .card-tools-extra button .ic{width:21px;height:21px}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var selector='.card-tools-main button,.card-tools-extra button', timer, target, tip, held=false;
+ function hide(){if(tip){tip.remove();tip=null;}}
+ function show(b){hide();var label=b.getAttribute('aria-label')||b.title||b.textContent.trim();if(!label)return;tip=document.createElement('div');tip.textContent=label;tip.setAttribute('role','tooltip');Object.assign(tip.style,{position:'fixed',zIndex:'99999',background:'#203653',color:'#fff',padding:'6px 10px',borderRadius:'7px',fontSize:'13px',pointerEvents:'none',maxWidth:'90vw'});document.body.append(tip);var r=b.getBoundingClientRect();tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-4,r.left+(r.width-tip.offsetWidth)/2))+'px';tip.style.top=Math.max(4,r.top-tip.offsetHeight-5)+'px';}
+ document.addEventListener('pointerdown',function(e){target=e.target.closest(selector);held=false;if(target&&e.pointerType!=='mouse'){timer=setTimeout(function(){held=true;show(target)},500);}});
+ ['pointerup','pointercancel','pointermove'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(timer);});});
+ document.addEventListener('click',function(e){if(held&&target&&target.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();held=false;setTimeout(hide,1600);}else hide();},true);
+ document.addEventListener('focusin',function(e){if(e.target.matches(selector)&&e.target.matches(':focus-visible'))show(e.target);});
+ document.addEventListener('focusout',hide);document.addEventListener('scroll',hide,true);
+});
+</script>
 </head>
 <body>
 
@@ -1945,7 +1964,7 @@ main {max-width:59rem;}
   <div class="htop">
     <div>
       <div class="logo"><span class="brand-tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>Goed Bezig</div>
-      <div class="sub">Hollandaca kalıp çalışması · v49</div>
+      <div class="sub">Hollandaca kalıp çalışması · v50</div>
     </div>
     <div class="stats">
       <button class="pill profile-pill" id="active-profile-pill" onclick="showProfilePicker()" title="Profili değiştir"><svg class="ic"><use href="#i-user"/></svg> <span id="active-profile-name">—</span><span class="sync-indicator offline" id="sync-dot" title="Senkron durumu"></span></button>
