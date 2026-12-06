@@ -591,6 +591,7 @@ main{max-width:940px;margin:0 auto;padding:0 16px;}
   line-height:1.1;
 }
 .prog-time-sub{font-size:calc(12px * var(--fs-scale));color:var(--muted);margin-top:2px;margin-bottom:10px;}
+.prog-time-summary{display:flex;flex-wrap:wrap;gap:8px 24px;}
 .prog-time-grid{display:flex;gap:4px;flex-wrap:wrap;}
 .pt-day{
   display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -2332,8 +2333,16 @@ document.addEventListener('DOMContentLoaded',function(){
     <!-- ÇALIŞILAN SÜRE KARTI -->
     <div class="prog-card">
       <div class="prog-card-title"><svg class="ic"><use href="#i-clock"/></svg>Çalışılan Süre</div>
-      <div class="prog-time-total" id="prog-time-total">0 dakika</div>
-      <div class="prog-time-sub">Toplam kümülatif</div>
+      <div class="prog-time-summary">
+        <div>
+          <div class="prog-time-total" id="prog-time-total">0 dakika</div>
+          <div class="prog-time-sub">Toplam kümülatif</div>
+        </div>
+        <div>
+          <div class="prog-time-total" id="prog-time-average">—</div>
+          <div class="prog-time-sub" id="prog-time-average-label">Günlük ortalama · Henüz süre kaydı yok</div>
+        </div>
+      </div>
       <div class="prog-time-grid" id="prog-time-grid" style="margin-top:14px"></div>
     </div>
 
@@ -5935,8 +5944,6 @@ function fmtMins(total){
 }
 
 function renderTimeCard(){
-  // Toplam süre
-  var totalMins = 0;
   var today = new Date();
   var todayStr = dateKey(today);
   // Son 14 günü göster
@@ -5948,19 +5955,31 @@ function renderTimeCard(){
     d.setDate(d.getDate()-i);
     var key = dateKey(d);
     var mins = getMergedMins(key);
-    totalMins += mins;
     dayData.push({key:key, d:d, mins:mins});
     if(mins > maxMins) maxMins = mins;
   }
   // Toplam (tüm zamanlar)
   var allMins = 0;
+  var workedDays = 0;
   var allKeys = new Set(Object.keys(timeLog).concat(Object.keys(ortakTimeLog)));
-  allKeys.forEach(function(k){
-    allMins += getMergedMins(k);
+  allKeys.forEach(function(key){
+    var mins = getMergedMins(key);
+    allMins += mins;
+    if(mins > 0) workedDays++;
   });
 
   var totalEl = document.getElementById('prog-time-total');
   if(totalEl) totalEl.textContent = fmtMins(allMins);
+  var averageEl = document.getElementById('prog-time-average');
+  var averageLabel = document.getElementById('prog-time-average-label');
+  if(averageEl && averageLabel){
+    var averageSeconds = workedDays ? Math.round(allMins * 60 / workedDays) : 0;
+    var parts = [];
+    if(averageSeconds >= 60) parts.push(fmtMins(Math.floor(averageSeconds / 60)));
+    if(averageSeconds % 60) parts.push((averageSeconds % 60) + ' saniye');
+    averageEl.textContent = workedDays ? parts.join(' ') || '0 saniye' : '—';
+    averageLabel.textContent = 'Günlük ortalama · ' + (workedDays ? workedDays + ' gün üzerinden' : 'Henüz süre kaydı yok');
+  }
 
   // Günlük bar chart
   var grid = document.getElementById('prog-time-grid');
