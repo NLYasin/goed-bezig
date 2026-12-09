@@ -1,5 +1,12 @@
 # Goed Bezig — Tasarım Kuralları
 
+## Güncel davranışlar
+
+- Dar ekranda cümle kartının işlem ikonları tek satırda ve aynı sırada kalır.
+- Konuş sekmesindeki rozet, gecikmiş konuşma tekrarlarını gösterir. Tanıma ve konuşma için ayrı tutulan tekrar kayıtları korunur.
+- İlerleme ekranında günlük ortalamanın yanında hesaplamaya giren gün sayısı gösterilir. Yalnızca pozitif süre kaydı olan günler hesaba katılır.
+- Aşağıdaki bulut eşitleme kuralları ana uygulamaya aittir. Personal tek yerel profil kullanır. İki uygulamanın dosya ve sürüm bilgileri [README](README.md) içinde yer alır.
+
 Bu dosya, Goed Bezig (Hollandaca cümle ezber PWA'sı) arayüzünde yapılan her değişikliğin uyması gereken kuralları tanımlar. Kaynaklar: Anthropic `frontend-design` skill'i, `taste-skill`, `design-dna` ve `scrollcraft` incelemesi; yalnızca bir **ürün arayüzüne** (landing page değil) uyan kurallar alındı, Hollandaca'ya özgü kurallar eklendi.
 
 ## 1. Kimlik ve renk — "Delfts blauw & oranje" (v24)

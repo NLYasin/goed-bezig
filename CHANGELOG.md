@@ -1,0 +1,13 @@
+# Goed Bezig değişiklik geçmişi
+
+## Son uygulama değişiklikleri
+
+- Ana uygulamaya ve Personal’a süre kaydı bulunan günler üzerinden günlük çalışma ortalaması eklendi. [81033728](https://github.com/NLYasin/goed-bezig/commit/81033728)
+- Ana uygulamada Konuş sekmesine gecikmiş tekrar rozeti eklendi. [3b2d076d](https://github.com/NLYasin/goed-bezig/commit/3b2d076d)
+- Aynı rozet Personal’a eklendi ve ekrandaki etiket v54 Personal olarak güncellendi. [9206309b](https://github.com/NLYasin/goed-bezig/commit/9206309b)
+- Ana uygulamada cümle kartı ikonları tek satırda hizalandı. [9dddba01](https://github.com/NLYasin/goed-bezig/commit/9dddba01)
+- Personal’da kart eylemleri tek satırda toplandı. [1ef0397c](https://github.com/NLYasin/goed-bezig/commit/1ef0397c)
+- Personal’da Firebase gerektirmeden paylaşılan Edge TTS ile seslendirme sağlandı. [bf7f018a](https://github.com/NLYasin/goed-bezig/commit/bf7f018a)
+- Tek yerel profille çalışan Personal uygulaması eklendi. [cd61ef11](https://github.com/NLYasin/goed-bezig/commit/cd61ef11)
+
+[Önceki değişiklikler ve tam commit geçmişi](https://github.com/NLYasin/goed-bezig/commits/main/)
