@@ -1874,23 +1874,21 @@ main {max-width:59rem;}
 #gb-speak-due:not([hidden]),#tbg-speak:not([hidden]){background:#b91c1c;color:white;font-weight:800}
 #gb-speak-due[hidden],#tbg-speak[hidden]{display:none!important}
 
-.sr .card-tools-inline{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;grid-column:1/-1;width:100%;gap:4px;justify-content:flex-start;align-items:center}
-.sr .card-tools-inline>button{position:relative;display:inline-flex;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;align-items:center;justify-content:center;padding:0;margin:0;gap:0;opacity:1;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--muted)}
-.sr .card-tools-inline>button>span{display:none}
-.sr .card-tools-inline>button .ic{width:21px;height:21px;margin:0}
-.sr .card-tools-inline>button.row-work{background:var(--focus-tint);border-color:var(--focus-rule);color:var(--accent)}
-.sr .card-tools-inline>button.cbtn{color:var(--green)}
-.sr .card-tools-inline>button.tbtn2{color:var(--red)}
-.sr .card-tools-inline>button:is([aria-pressed=true],[aria-expanded=true],.playing){background:var(--focus-tint);color:var(--accent);border-color:var(--focus-rule)}
-
-.sr .card-tools-inline{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.sr .card-tools-inline{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;width:100%}
 .sr .card-tools-inline .card-tools-main,.sr .card-tools-inline .card-tools-extra{display:contents}
-
-.sr .card-tools-main,.sr .card-tools-extra{display:flex;flex-wrap:wrap;gap:4px;width:auto;margin:0}
-.sr .card-tools-main button,.sr .card-tools-extra button,.sr .card-tools-inline button{position:relative;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
-.sr .card-tools-main button>span,.sr .card-tools-extra button>span{display:none}
-.sr .card-tools-main button:focus-visible,.sr .card-tools-extra button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.sr .card-tools-main button .ic,.sr .card-tools-extra button .ic{width:21px;height:21px}
+.sr .card-tools-inline button{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
+.sr .card-tools-inline button>span{display:none}
+.sr .card-tools-inline button .ic{width:21px;height:21px;margin:0}
+.sr .card-tools-inline .card-more-toggle{display:none}
+@media(max-width:700px){
+  .sr .card-tools-inline .card-more-toggle{display:inline-flex;flex:0 1 auto;width:auto;padding:0 8px;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--text);font:inherit;font-size:.8rem}
+  .sr .card-tools-inline .card-tools-extra{display:none}
+  .sr .card-more-toggle[aria-expanded=true]+.card-tools-extra{display:flex;flex:1 0 100%;flex-wrap:wrap;gap:4px}
+  .sr .card-tools-extra button{flex:0 1 auto;width:auto;height:auto;flex-direction:row;padding:4px 8px;gap:5px}
+  .sr .card-tools-extra button>span{display:inline}
+}
+#td-overlay{border:0;margin:0;width:100%;max-width:none;max-height:none;color:var(--text)}
+#td-overlay[open]{display:block}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -2489,7 +2487,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 
 <!-- BUGÜN ÇALIŞTIKLARIM (v31) -->
-<div class="sp-overlay" id="td-overlay" role="dialog" aria-modal="true" aria-label="Bugün çalıştıklarım">
+<dialog class="sp-overlay" id="td-overlay" aria-modal="true" aria-label="Bugün çalıştıklarım">
   <div class="sp-wrap">
     <div class="sp-top">
       <button class="sp-close" onclick="closeToday()" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button>
@@ -2497,7 +2495,7 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
     <div id="td-body"></div>
   </div>
-</div>
+</dialog>
 
 
 <!-- v35: DÖNÜŞTÜR — tam ekran oturum -->
@@ -3298,6 +3296,7 @@ function lessonFiltBarHtml(){
 
 function labelCardTool(button, icon, label) {
   button.type = 'button';
+  button.setAttribute('aria-label', label);
   button.classList.remove('ib');
   button.innerHTML = ic(icon) + '<span>' + escHtml(label) + '</span>';
 }
@@ -3488,7 +3487,7 @@ function renderStudy(){
         labelCardTool(tbtn, 'trash', 'Sil');
         tbtn.title = 'Silinenlere taşı';
         tbtn.setAttribute('aria-label','Silinenlere taşı');
-        actionsWrap.append(workButton, spkbtn, cbtn, tbtn);
+        actionsWrap.append(workButton, spkbtn, cbtn);
 
         var tools = document.createElement('div');
         tools.className = 'card-tools-extra';
@@ -3505,6 +3504,7 @@ function renderStudy(){
         sv.addEventListener('click', function() { toggleSaved(r.key); });
         tools.append(trbtn, ipabtn, sv);
         tools.insertAdjacentHTML('beforeend',processButton(r.key));
+        tools.append(tbtn);
 
         var priority = document.createElement('details');
         priority.className = 'card-priority';
@@ -3514,7 +3514,17 @@ function renderStudy(){
         priority.append(prioritySummary, pw);
         var inlineTools = document.createElement('div');
         inlineTools.className = 'card-tools-inline';
-        inlineTools.append(...Array.from(actionsWrap.children), ...Array.from(tools.children));
+        var more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'card-more-toggle';
+        more.textContent = 'Diğer işlemler';
+        tools.id = 'card-extra-' + r.key;
+        more.setAttribute('aria-controls', tools.id);
+        more.setAttribute('aria-expanded', 'false');
+        more.addEventListener('click', function() {
+          more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'));
+        });
+        inlineTools.append(actionsWrap, more, tools);
         inlineTools.setAttribute('role','group');
         inlineTools.setAttribute('aria-label','Cümle ve çalışma araçları');
         row.append(numD, contD, inlineTools, priority);
@@ -7277,17 +7287,41 @@ function tdCollect(range){
   });
   return { learnedNew: learnedNew, repeated: repeated, spoken: spokenArr, practiced: practiced };
 }
+var todayDialog = document.getElementById('td-overlay');
+var todayTrigger;
+var todayPreviousOverflow;
 function openToday(){
-  document.getElementById('td-overlay').classList.add('show');
-  document.body.style.overflow = 'hidden';
+  if(todayDialog.open) return;
+  todayTrigger = document.activeElement;
+  todayPreviousOverflow = document.body.style.overflow;
   renderToday();
+  todayDialog.showModal();
+  document.body.style.overflow = 'hidden';
+  todayDialog.querySelector('.sp-close').focus();
 }
 function closeToday(){
-  document.getElementById('td-overlay').classList.remove('show');
-  document.body.style.overflow = '';
+  if(!todayDialog.open) return;
+  todayDialog.close();
+  document.body.style.overflow = todayPreviousOverflow;
+  if(todayTrigger && todayTrigger.isConnected) todayTrigger.focus();
 }
+todayDialog.addEventListener('cancel', function(event){
+  event.preventDefault();
+  closeToday();
+});
+todayDialog.addEventListener('keydown', function(event){
+  if(event.key !== 'Tab') return;
+  var buttons = Array.from(todayDialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex="0"]')).filter(function(el){ return el.getClientRects().length; });
+  var first = buttons[0], last = buttons[buttons.length - 1];
+  if(event.shiftKey && document.activeElement === first){
+    event.preventDefault();
+    last.focus();
+  } else if(!event.shiftKey && document.activeElement === last){
+    event.preventDefault();
+    first.focus();
+  }
+});
 function setTdRange(r){ tdRange = r; renderToday(); }
-document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && document.getElementById('td-overlay') && document.getElementById('td-overlay').classList.contains('show')) closeToday(); });
 function setTdShow(v){ tdShowNl = v; renderToday(); }
 // v32: 1. dokunuş ilk harfler, 2. dokunuş tam Hollandaca, 3. dokunuş yeniden gizler
 function tdToggleRow(el){ var st = ((parseInt(el.dataset.st, 10) || 0) + 1) % 3; el.dataset.st = st; el.classList.toggle('open', st === 2); }
@@ -7600,7 +7634,7 @@ function processButton(key) {
   var item = svText(key);
   if (!item || !processKey(item.nl)) return '';
   var on = processHas(processKey(item.nl));
-  return '<button type="button" class="gb-later-btn" onclick="processCardClick(this)" data-process-key="' + escHtml(key) +
+  return '<button type="button" class="gb-later-btn" aria-label="Sonra işle" onclick="processCardClick(this)" data-process-key="' + escHtml(key) +
     '" aria-pressed="' + on + '">' + ic('clock') + '<span>' + (on ? 'Sırada ✓' : 'Sonra işle') + '</span></button>';
 }
 
@@ -7707,6 +7741,7 @@ function updateSaveButtons(){
   document.querySelectorAll('[data-sv]').forEach(function(b){
     var on = isSaved(b.dataset.sv);
     b.classList.toggle('on', on); b.setAttribute('aria-pressed',String(on));
+    if(b.closest('.card-tools-inline')) b.setAttribute('aria-label', on ? 'Kaydedildi' : 'Sonra bak');
     var sp = b.querySelector('span'); if(sp && !b.classList.contains('sv-ico')) sp.textContent = on ? 'Kaydedildi' : 'Sonra bak';
     if(b.classList.contains('sv-ico')) b.title = on ? 'Kaydedildi (çıkarmak için dokun)' : 'Sonra bak listesine ekle';
   });

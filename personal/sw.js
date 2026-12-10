@@ -3,7 +3,7 @@
 // başarısız olursa (çevrimdışıysa) cache'den verir. Böylece ders/cümle
 // güncellemeleri her zaman en güncel haliyle gelir, eski cache asılı kalmaz.
 
-const CACHE_NAME = 'goed-bezig-personal-v54-speak-badge-study-average'; // her güncellemede bu numarayı artır
+const CACHE_NAME = 'goed-bezig-personal-v56-card-tools'; // her güncellemede bu numarayı artır
 const REMINDER_CACHE = 'gbpersonal-reminder';  // sayfa ile SW arasında hatırlatma ayarları
 const ASSETS = [
   './index.html',

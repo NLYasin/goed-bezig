@@ -2,6 +2,8 @@
 
 ## Son uygulama değişiklikleri
 
+- Ana ve Personal sürümlerinde mobil kart işlemleri sadeleştirildi. İkonlara erişilebilir adlar eklendi. Bugün çalıştıklarım penceresi klavye odağını açılışta Kapat düğmesine, kapanışta pencereyi açan düğmeye taşıyor.
+
 - Ana uygulamaya ve Personal’a süre kaydı bulunan günler üzerinden günlük çalışma ortalaması eklendi. [81033728](https://github.com/NLYasin/goed-bezig/commit/81033728)
 - Ana uygulamada Konuş sekmesine gecikmiş tekrar rozeti eklendi. [3b2d076d](https://github.com/NLYasin/goed-bezig/commit/3b2d076d)
 - Aynı rozet Personal’a eklendi ve ekrandaki etiket v54 Personal olarak güncellendi. [9206309b](https://github.com/NLYasin/goed-bezig/commit/9206309b)

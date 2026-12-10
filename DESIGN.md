@@ -2,7 +2,7 @@
 
 ## Güncel davranışlar
 
-- Dar ekranda cümle kartının işlem ikonları tek satırda ve aynı sırada kalır.
+- 700 px ve altında cümle kartında Çalış, Dinle, Ezberledim ve Diğer işlemler tek sırada görünür. Diğer işlemler açıldığında ikincil eylemlerin metinleri görünür. Masaüstünde sekiz işlem doğrudan erişilebilir.
 - Konuş sekmesindeki rozet, gecikmiş konuşma tekrarlarını gösterir. Tanıma ve konuşma için ayrı tutulan tekrar kayıtları korunur.
 - İlerleme ekranında günlük ortalamanın yanında hesaplamaya giren gün sayısı gösterilir. Yalnızca pozitif süre kaydı olan günler hesaba katılır.
 - Aşağıdaki bulut eşitleme kuralları ana uygulamaya aittir. Personal tek yerel profil kullanır. İki uygulamanın dosya ve sürüm bilgileri [README](README.md) içinde yer alır.
@@ -45,7 +45,7 @@ Ezber Listesi'nde 101 ders, 2400+ cümle var. Sayfa ilk açıldığında hepsi k
 
 - Yoğunluk kadranı 5–6 ("günlük uygulama"): egzersiz satırları sıkı, ilerleme kartları nefes alır.
 - Kart yalnızca gruplama için; tek bir sayıyı veya etiketi kart içine sarma.
-- Mobilde satır düzeni: `[no][cümle + çeviri]` üstte, `[öncelik noktaları] … [eylemler]` altta tek satır. Boş alan bırakılmaz.
+- Mobilde satır düzeni: `[no][cümle + çeviri]` üstte, ana işlemler altında tek satır. Ek işlemler ve öncelik seçimi ayrı açılır. Boş alan bırakılmaz.
 - Masaüstünde nav tek satır; sekmeler sığmıyorsa yatay kaydırma, iki satır değil.
 - İçerik `main max-width: 940px`; mobil `padding: 0 10px`.
 

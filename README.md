@@ -9,7 +9,7 @@ Hollandaca kalıpları dinlemek, ezberlemek, sesli üretmek ve aralıklı tekrar
 | Ses | Çevrimiçi ses hizmeti | Paylaşılan Edge TTS hizmeti |
 | Kurulum ve çevrimdışı kullanım | [manifest.json](manifest.json), [sw.js](sw.js) | [personal/manifest.json](personal/manifest.json), [personal/sw.js](personal/sw.js) |
 | Ekrandaki sürüm | v54 | v54 Personal |
-| Uygulama önbelleği | `goed-bezig-v55-study-average` | `goed-bezig-personal-v54-speak-badge-study-average` |
+| Uygulama önbelleği | `goed-bezig-v56-card-tools` | `goed-bezig-personal-v56-card-tools` |
 
 ## Çalıştırma ve bakım
 
