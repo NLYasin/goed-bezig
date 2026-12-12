@@ -3726,7 +3726,7 @@ function updateHeaderStats(){
 
   var due=dueCount();
   var dueBadge=document.getElementById('gb-due');
-  if(dueBadge){dueBadge.hidden=due===0;dueBadge.textContent=due>99?'99+':String(due);}
+  if(dueBadge){dueBadge.hidden=due===0;dueBadge.textContent=String(due);}
   var studyMeta=document.getElementById('gb-study-meta');
   if(studyMeta) studyMeta.textContent=total+' cümle · '+remain+' kalan';
   var banner=document.getElementById('banner');
