@@ -1878,6 +1878,8 @@ main {max-width:59rem;}
 .sr .card-tools-inline .card-tools-main,.sr .card-tools-inline .card-tools-extra{display:contents}
 .sr .card-tools-inline button{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
 .sr .card-tools-inline button>span{display:none}
+.sr .card-tools-inline .tbtn2{flex:0 0 auto;width:auto;padding:0 8px;gap:4px;color:var(--red)}
+.sr .card-tools-inline .tbtn2>span{display:inline}
 .sr .card-tools-inline button .ic{width:21px;height:21px;margin:0}
 .sr .card-tools-inline .card-more-toggle{display:none}
 @media(max-width:700px){
@@ -3487,7 +3489,7 @@ function renderStudy(){
         labelCardTool(tbtn, 'trash', 'Sil');
         tbtn.title = 'Silinenlere taşı';
         tbtn.setAttribute('aria-label','Silinenlere taşı');
-        actionsWrap.append(workButton, spkbtn, cbtn);
+        actionsWrap.append(workButton, spkbtn, cbtn, tbtn);
 
         var tools = document.createElement('div');
         tools.className = 'card-tools-extra';
@@ -3504,7 +3506,6 @@ function renderStudy(){
         sv.addEventListener('click', function() { toggleSaved(r.key); });
         tools.append(trbtn, ipabtn, sv);
         tools.insertAdjacentHTML('beforeend',processButton(r.key));
-        tools.append(tbtn);
 
         var priority = document.createElement('details');
         priority.className = 'card-priority';
