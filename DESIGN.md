@@ -2,7 +2,7 @@
 
 ## Güncel davranışlar
 
-- 700 px ve altında cümle kartında Çalış, Dinle, Ezberledim ve Diğer işlemler tek sırada görünür. Diğer işlemler açıldığında ikincil eylemlerin metinleri görünür. Masaüstünde sekiz işlem doğrudan erişilebilir.
+- 700 px ve altında cümle kartında Çalış, Dinle, Ezberledim, Sil ve Diğer işlemler doğrudan görünür ve dar ekranlarda alt satıra geçebilir. Sil düğmesinde simge ve metin birlikte görünür. Diğer işlemler açıldığında ikincil eylemlerin metinleri görünür. Masaüstünde sekiz işlem doğrudan erişilebilir.
 - Konuş sekmesindeki rozet, gecikmiş konuşma tekrarlarını gösterir. Tanıma ve konuşma için ayrı tutulan tekrar kayıtları korunur.
 - İlerleme ekranında günlük ortalamanın yanında hesaplamaya giren gün sayısı gösterilir. Yalnızca pozitif süre kaydı olan günler hesaba katılır.
 - Aşağıdaki bulut eşitleme kuralları ana uygulamaya aittir. Personal tek yerel profil kullanır. İki uygulamanın dosya ve sürüm bilgileri [README](README.md) içinde yer alır.
