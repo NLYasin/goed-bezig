@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v54 · İkonlu Kartlar</title>
+<title>Goed Bezig v55 · İkonlu Kartlar</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -1906,6 +1906,37 @@ document.addEventListener('DOMContentLoaded',function(){
  document.addEventListener('focusout',hide);document.addEventListener('scroll',hide,true);
 });
 </script>
+<style id="gb-styles">
+:root[data-look="sade"]{--h:182;--hero:#143950;--cta:#006c66;--curve:14px;--font-display:var(--font-ui);--art:radial-gradient(var(--dot) 1.1px,transparent 1.3px) 0 0/16px 16px}
+:root[data-look="sicak"]{--h:18;--hero:#492d36;--cta:#a13e23;--curve:6px;--art:repeating-radial-gradient(circle at 100% 0,transparent 0 16px,var(--dot) 16px 17px)}
+:root[data-look="canli"]{--h:255;--hero:#322864;--cta:#5643b8;--curve:24px;--font-display:var(--font-ui);--art:repeating-linear-gradient(130deg,transparent 0 18px,var(--dot) 18px 20px)}
+:root[data-look]{
+ --bg:hsl(var(--h) 32% 9%);--surface:hsl(var(--h) 30% 14%);--surface2:hsl(var(--h) 30% 12%);
+ --card:hsl(var(--h) 28% 17%);--tag:hsl(var(--h) 30% 22%);--border:hsl(var(--h) 20% 31%);
+ --accent:hsl(var(--h) 75% 81%);--accent2:hsl(var(--h) 70% 87%);--on-accent:var(--bg);
+ --muted:hsl(var(--h) 22% 78%);--hero-soft:#eeeef6;--focus-tint:var(--tag);--focus-rule:var(--border);
+ --focus-caption:var(--muted);--focus-paper:var(--surface);--focus-wash:var(--surface2);--focus-ink:var(--text);--dot:color-mix(in srgb,var(--accent) 10%,transparent)
+}
+:root[data-look][data-theme="light"]{
+ --bg:hsl(var(--h) 38% 96%);--surface:#fff;--surface2:hsl(var(--h) 45% 97%);--card:#fff;
+ --tag:hsl(var(--h) 50% 92%);--border:hsl(var(--h) 24% 83%);--accent:var(--cta);--accent2:var(--hero);
+ --on-accent:#fff;--text:var(--hero);--muted:hsl(var(--h) 18% 36%)
+}
+:root[data-pattern] body,:root[data-pattern] .profile-overlay{background:var(--art),var(--bg)}
+[data-look] :is(.focus-paper,.setting-card,.profile-box,.focus-shelf-entry){border-radius:var(--curve);box-shadow:0 6px 22px #09173509}
+[data-look] .focus-paper{border-top:4px solid var(--accent)}
+[data-look=sicak] .focus-paper{border-top:1px solid var(--border);border-left:5px solid var(--accent)}
+[data-look=canli] .focus-btn{border-radius:2rem}
+[data-look=canli] .focus-phrase{font-weight:750}
+[data-look] .gb-mobile-nav button[aria-current]{background:var(--tag);color:var(--accent)}
+.look-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:8px;margin:12px 0}
+.look-options button{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 8px;cursor:pointer;font:700 .95rem var(--font-ui)}
+.look-options button[aria-pressed=true]{background:var(--tag);box-shadow:inset 0 0 0 2px var(--accent)}
+.look-options button[aria-pressed=true]::after{content:" ✓"}
+.look-options span{display:block;width:60px;height:16px;border-radius:12px;margin:0 auto 8px;background:linear-gradient(90deg,var(--a) 33%,var(--b) 33% 66%,var(--c) 66%)}
+.look-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:var(--text)}
+.look-check input{width:19px;height:19px;accent-color:var(--cta)}
+</style>
 </head>
 <body>
 
@@ -1980,7 +2011,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="htop">
     <div>
       <div class="logo"><span class="brand-tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>Goed Bezig</div>
-      <div class="sub">Hollandaca kalıp çalışması · v54</div>
+      <div class="sub">Hollandaca kalıp çalışması · v55</div>
     </div>
     <div class="stats">
       <button class="pill profile-pill" id="active-profile-pill" onclick="showProfilePicker()" title="Profili değiştir"><svg class="ic"><use href="#i-user"/></svg> <span id="active-profile-name">—</span><span class="sync-indicator offline" id="sync-dot" title="Senkron durumu"></span></button>
@@ -2429,6 +2460,18 @@ document.addEventListener('DOMContentLoaded',function(){
         <button class="theme-btn" id="theme-dark-btn" onclick="setTheme('dark')"><svg class="ic"><use href="#i-moon"/></svg> Koyu</button>
         <button class="theme-btn" id="theme-light-btn" onclick="setTheme('light')"><svg class="ic"><use href="#i-sun"/></svg> Açık</button>
       </div>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-title" id="look-title"><svg class="ic"><use href="#i-palette"/></svg>Tasarım stili</div>
+      <div class="look-options" role="group" aria-labelledby="look-title">
+        <button type="button" data-choice="sade"><span style="--a:#143950;--b:#006c66;--c:#bfebe6"></span>Sade</button>
+        <button type="button" data-choice="sicak"><span style="--a:#492d36;--b:#a13e23;--c:#fce1c4"></span>Sıcak</button>
+        <button type="button" data-choice="canli"><span style="--a:#322864;--b:#5643b8;--c:#d6ceff"></span>Canlı</button>
+        <button type="button" data-choice="classic"><span style="--a:#1f3a6b;--b:#b8491a;--c:#efe9dc"></span>Klasik</button>
+      </div>
+      <label class="look-check"><input type="checkbox" id="look-pattern">Arka plan deseni</label>
+      <div class="setting-desc">Klasik, önceki tasarıma döner. Seçimin bu cihazda saklanır.</div>
     </div>
 
     <div class="setting-card">
@@ -4232,9 +4275,31 @@ function renderSettings(){
 }
 
 // ── TEMA & YAZI BOYUTU ─────────────────────────────────────────────────────
+function initLook(){
+  const root=document.documentElement, pattern=document.getElementById('look-pattern');
+  const buttons=Array.from(document.querySelectorAll('.look-options button'));
+  const storageKey='gb-main-look-v1';
+  let prefs={};
+  try { prefs=JSON.parse(localStorage.getItem(storageKey)) || {}; } catch(e){}
+  let style=buttons.some(b=>b.dataset.choice===prefs.style)?prefs.style:'sade';
+  let patterned=prefs.patterned!==false;
+  function paint(save){
+    if(style==='classic') root.removeAttribute('data-look');
+    else root.dataset.look=style;
+    pattern.disabled=style==='classic';
+    pattern.checked=!pattern.disabled && patterned;
+    root.toggleAttribute('data-pattern',pattern.checked);
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===style)));
+    syncThemeMeta();
+    if(save) try {localStorage.setItem(storageKey,JSON.stringify({style,patterned}));} catch(e){}
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{style=b.dataset.choice;paint(true)}));
+  pattern.addEventListener('change',()=>{patterned=pattern.checked;paint(true)});
+  paint(false);
+}
 function syncThemeMeta(){
   var el = document.getElementById('meta-theme');
-  if(el) el.setAttribute('content', document.documentElement.getAttribute('data-theme')==='light' ? '#F5F1E8' : '#0F1930');
+  if(el) el.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
 }
 function setTheme(theme){
   if(theme==='light') document.documentElement.setAttribute('data-theme','light');
@@ -6563,6 +6628,7 @@ function renderReminderUI(){
 
 // ── INIT ──────────────────────────────────────────────────────────────────
 loadAppearancePrefs();
+initLook();
 loadReminderPrefs();
 window.deviceId = getDeviceId();
 initFirebase();
