@@ -6,14 +6,14 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v56 · İkonlu Kartlar</title>
+<title>Goed Bezig v61 · İkonlu Kartlar</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0F1930" id="meta-theme">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Nunito:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap">
 
 <!-- PWA: iOS Safari support -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1978,6 +1978,82 @@ document.addEventListener('DOMContentLoaded',function(){
 [data-look] .smart-step button:disabled{display:none}
 [data-look] .plan-summary{gap:.65rem}}
 </style>
+<style id="gb-studio-css">
+.gb-target{display:grid;gap:6px;margin:.7rem 0;font-weight:700;font-size:.86rem}
+.gb-target select{min-width:0;width:100%;padding:10px;min-height:44px;background:var(--surface2);color:var(--text);border-radius:8px;border:1px solid var(--border);font:inherit}
+#gb-fields,.gb-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+#gb-order>div{border-top:1px solid var(--border);padding:10px 0;cursor:grab}
+#gb-order>div>div,.gb-tiles,.gb-milestones{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#gb-choices button,.gb-box button,#gb-restore{font:700 .88rem/1.35 var(--font-ui);cursor:pointer;color:var(--accent);border:1px solid var(--border);border-radius:10px;background:var(--surface);min-height:44px;padding:8px 11px}
+#gb-choices button[aria-pressed=true],.gb-box .gb-primary{background:var(--cta);color:white;border-color:var(--cta)}
+#gb-choices button:disabled{opacity:.35}
+#gb-choices small,.gb-box small{font-size:.8rem;color:var(--muted);line-height:1.55;display:block;margin:.4rem 0}
+#gb-choices summary,.gb-box summary{cursor:pointer;padding:12px 0;font-weight:700}
+.gb-box{overflow-wrap:anywhere;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);padding:var(--pad,18px);border-radius:var(--curve,12px)}
+.gb-box h2{display:flex;align-items:center;gap:8px;font:700 1.28rem/1.25 var(--font-display);margin:0 0 12px}
+.gb-box h2 .ic{color:var(--accent)}
+.gb-box p,.gb-score{margin:.65rem 0;font-size:.92rem;line-height:1.55}
+.gb-score strong{font:750 1.6rem var(--font-display);color:var(--accent)}
+.gb-box progress{width:100%;height:10px;accent-color:var(--accent);margin-bottom:10px}
+.gb-box .gb-primary{width:100%;margin-top:8px}
+.gb-medal{color:var(--green);font-weight:bold}
+.gb-tiles button,.gb-milestones button{flex:1 1 88px;display:grid;justify-items:center;align-content:center;gap:.45rem;background:var(--surface2);font-size:.82rem}
+.gb-tiles .ic{width:1.45rem;height:1.45rem}
+.gb-milestones b{font-size:1.35rem}
+.gb-bars{font-size:.85rem;margin:.9rem 0}
+.gb-bars div,#gb-route button[data-lesson]{display:grid;grid-template-columns:auto minmax(32px,1fr) auto;align-items:center;gap:8px;margin:.45rem 0}
+.gb-bars span{width:7.3em}
+.gb-bars i,.gb-bars em{display:block;height:10px;background:var(--tag);border-radius:8px}
+.gb-bars em{background:var(--accent)}
+.gb-bars div+div em{background:var(--muted)}
+#gb-route details{border-top:1px solid var(--border)}
+#gb-route button[data-lesson],#gb-route button[data-hard]{width:100%;text-align:left;margin:6px 0}
+#gb-route button[data-lesson]{grid-template-columns:minmax(0,1.4fr) minmax(24px,1fr) auto}
+#gb-route progress{margin:0}
+#gb-route details[open]{max-height:24rem;overflow:auto}
+[data-look] #today-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+[data-look] #today-tools>*{min-width:0}
+[data-look] #smart-plan-card{margin:0!important;padding:var(--pad,16px);border-radius:var(--curve)}
+[data-look] .gb-double .smart-plan-rows{grid-template-columns:1fr}
+@media(min-width:840px){[data-look] #today-tools.gb-double{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.gb-double>.gb-wide,.gb-double>#focus-stats[open]{grid-column:1/-1}
+[data-look][data-layout=grid] .gb-double .gb-wide .smart-plan-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[data-look][data-ui-space="1"]{--pad:11px}
+[data-look][data-ui-space="2"]{--pad:24px}
+[data-look][data-ui-radius="1"]{--curve:2px}
+[data-look][data-ui-radius="2"]{--curve:14px}
+[data-look][data-ui-radius="3"]{--curve:26px}
+[data-look]:not([data-ui-color="0"]){--cta:var(--custom-cta)}
+[data-look][data-ui-card="0"] :is(.gb-box,.smart-step){box-shadow:0 5px 16px #0917350d}
+[data-look][data-ui-card="1"] :is(.gb-box,.smart-step,.focus-paper,.setting-card){box-shadow:none}
+[data-look][data-ui-card="2"] :is(.gb-box,.smart-step,.focus-paper,.setting-card){box-shadow:0 4px var(--border),0 8px 18px #09173510}
+[data-look][data-ui-bg="1"] body,[data-look][data-ui-bg="1"] .profile-overlay{background:var(--bg)}
+[data-look][data-ui-bg="2"] body,[data-look][data-ui-bg="2"] .profile-overlay{background:linear-gradient(145deg,var(--tag),var(--bg) 75%) fixed}
+[data-look][data-ui-icon="1"] .smart-status{background:none;color:var(--accent);box-shadow:none}
+[data-look][data-ui-icon="2"] .smart-step:not(.smart-none) .smart-status{background:var(--tile);color:white;box-shadow:none}
+[data-look][data-ui-icon="0"] .gb-tiles .ic{filter:drop-shadow(0 2px 1px #0003)}
+[data-look][data-ui-icon="2"] .gb-tiles .ic{background:var(--cta);color:white;padding:5px;width:2rem;height:2rem;border-radius:10px}
+[data-look][data-ui-guide="1"] .gb-guide{display:none}
+[data-look][data-type=inter]{--font-display:Inter,system-ui,sans-serif}
+[data-look][data-type=nunito]{--font-display:Nunito,system-ui,sans-serif}
+[data-look] .gb-object{display:inline-block;font-size:1.25rem;margin-right:6px}
+[data-look][data-ui-icon="0"] .gb-object{filter:drop-shadow(0 2px 1px #0003);transform:rotate(-7deg)}
+:root:not([data-look]) .gb-object,[data-ui-icon="1"] .gb-object{display:none}
+@keyframes gbEnter{from{opacity:.4;transform:translateY(5px)}}
+@keyframes gbTurn{from{transform:perspective(600px) rotateX(-35deg);opacity:.2}}
+@keyframes gbPulse{50%{transform:scale(1.05)}}
+@keyframes gbLoad{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:no-preference){
+[data-look]:not([data-ui-motion="1"]) :is(.panel.show,.focus-answer,.gb-earned,.gb-box details[open]){animation:gbEnter .2s ease-out}
+[data-look]:not([data-ui-motion="1"]) .focus-gloss{animation:gbTurn .25s ease-out;transform-origin:top}
+[data-look][data-ui-motion="2"] .gb-earned{animation:gbPulse .5s ease}
+[data-look]:not([data-ui-motion="1"]) .focus-meaning-status[aria-busy=true]{background:linear-gradient(100deg,var(--tag),var(--surface),var(--tag)) 0 0/200% 100%;animation:gbLoad 1.4s linear infinite}
+[data-look]:not([data-ui-motion="1"]) .gb-tiles button{transition:transform .18s}
+[data-look]:not([data-ui-motion="1"]) .gb-tiles button:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){body *{animation:none!important;transition:none!important}}
+[data-look][data-ui-motion="1"] body *{animation:none!important;transition:none!important}
+</style>
 </head>
 <body>
 
@@ -2053,7 +2129,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="htop">
     <div>
       <div class="logo"><span class="brand-tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>Goed Bezig</div>
-      <div class="sub">Hollandaca kalıp çalışması · v56</div>
+      <div class="sub">Hollandaca kalıp çalışması · v61</div>
     </div>
     <div class="stats">
       <button class="pill profile-pill" id="active-profile-pill" onclick="showProfilePicker()" title="Profili değiştir"><svg class="ic"><use href="#i-user"/></svg> <span id="active-profile-name">—</span><span class="sync-indicator offline" id="sync-dot" title="Senkron durumu"></span></button>
@@ -2317,6 +2393,19 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="panel show" id="pn-progress" style="padding-bottom:40px">
     <div id="focus-shell" hidden></div>
     <div id="today-tools">
+      <section hidden id="gb-start" class="gb-box"></section>
+      <section hidden id="gb-links" class="gb-box">
+        <h2>Kısayollar</h2><div class="gb-tiles">
+        <button type="button" data-go="study"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Dersler</button>
+        <button type="button" data-go="repeat"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Tekrar</button>
+        <button type="button" data-go="speak"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg>Konuş</button>
+        <button type="button" onclick="openListenConfig('study')"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg>Dinle</button>
+        <button type="button" onclick="gbGoTransform()"><svg class="ic" aria-hidden="true"><use href="#i-adapt"/></svg>Dönüştür</button>
+        <button type="button" onclick="openSaved()"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Sonra bak</button>
+        </div><details class="gb-guide"><summary>Nasıl çalışayım?</summary><p>Önce zamanı gelen tekrarları yap. Sonra bir kalıbı dinle, bakmadan söyle ve bir kelimesini değiştirerek yeniden kullan.</p></details>
+      </section>
+      <section hidden id="gb-week" class="gb-box"></section>
+      <section hidden id="gb-route" class="gb-box"></section>
       <section id="smart-plan-card" class="prog-card smart-plan-card" aria-labelledby="daily-plan-title">
         <h1 class="prog-card-title" id="daily-plan-title">Günlük planım</h1>
         <button type="button" class="prog-action-btn" onclick="gbNavigate('study')">Derslerden bir kalıp seç</button>
@@ -2450,7 +2539,7 @@ document.addEventListener('DOMContentLoaded',function(){
       </div>
     </div>
 
-  </details></div></div>
+  </details></div><button type="button" id="gb-restore" onclick="gbNavigate('settings');document.getElementById('gb-choices').scrollIntoView({block:'center'})">Ana ekranı düzenle</button></div>
 
   <div class="panel" id="pn-settings">
     <div class="ph"><div><div class="ptitle"><svg class="ic"><use href="#i-settings"/></svg>Ayarlar</div><div class="psub">Görünüm, veri yedekleme ve geri yükleme</div></div></div>
@@ -2515,12 +2604,20 @@ document.addEventListener('DOMContentLoaded',function(){
       <label class="look-check"><input type="checkbox" id="look-pattern">Arka plan deseni</label>
       <div class="plan-settings" id="plan-settings">
         <label>Günlük plan<select id="plan-layout"><option value="grid">Kartlar</option><option value="list">Kısa liste</option></select></label>
-        <label>Başlık ve kalıp yazısı<select id="plan-type"><option value="auto">Temaya göre</option><option value="plain">Sade · Manrope</option><option value="book">Kitap · Fraunces</option></select></label>
-        <label class="look-check">Kabartmalı görev simgeleri<input type="checkbox" id="plan-depth"></label>
+        <label>Başlık ve kalıp yazısı<select id="plan-type"><option value="inter">Inter</option><option value="nunito">Nunito</option><option value="auto">Temaya göre</option><option value="plain">Sade · Manrope</option><option value="book">Kitap · Fraunces</option></select></label>
+        <label hidden class="look-check">Kabartmalı görev simgeleri<input type="checkbox" id="plan-depth"></label>
       </div>
       <div class="setting-desc">Klasik, önceki tasarıma döner. Seçimin bu cihazda saklanır.</div>
     </div>
 
+<section class="setting-card" id="gb-choices">
+      <h2 class="setting-title">Görünüm ve kişiselleştirme</h2>
+      <div id="gb-fields" class="plan-settings"></div>
+      <label id="gb-color-label" class="look-check">Özel vurgu <input type="color" id="gb-hex"> Açık tonlar okunabilirlik için koyulaştırılır.</label>
+      <div id="gb-custom"><small>Bölümleri sürükle veya oklarla taşı. Sabitlenenler önce gelir. Dar ekranda tek sütun kullanılır.</small><div id="gb-order"></div></div>
+      <small>Bu cihazdaki tüm profiller aynı görünümü kullanır.</small>
+      <button type="button" id="gb-reset">Yerleşimi ve bu bölümdeki ayarları sıfırla</button>
+    </section>
     <div class="setting-card">
       <div class="setting-title"><svg class="ic"><use href="#i-text-size"/></svg>Yazı Boyutu</div>
       <div class="setting-desc">Cümle ve metinlerin boyutunu ayarla.</div>
@@ -3537,6 +3634,9 @@ function setTranslationLabel(button, message) {
   if (label) label.textContent = message === '…' ? '…' : 'Türkçesi';
   else button.textContent = message;
 }
+function gbLessonIcon(t){
+ return [[/iş |meslek|werk|kantoor/i,'💼'],[/market|boodschapp|alışveriş/i,'🛒'],[/ev |wonen|huis/i,'🏠'],[/yemek|eten|mutfak/i,'🍲'],[/ulaşım|vervoer|seyahat/i,'🚆'],[/doktor|sağlık|gezond/i,'🩺'],[/prepozisyon|edat/i,'🧩'],[/soru|vraag/i,'💬']].find(x=>x[0].test(t))?.[1]||'📘';
+}
 function renderStudy(){
   var cont=document.getElementById('sc');
   cont.innerHTML=lessonFiltBarHtml();
@@ -3586,7 +3686,7 @@ function renderStudy(){
     var statusIcon = lessonStatus==='lb-done' ? ic('circle-check','c-green') + ' ' : '';
     hdr.innerHTML=
       '<div class="lnum">'+lesson.id+'</div>'+
-      '<div class="ltitle"><span class="lsec">'+lesson.section+'</span>'+lesson.title+tagH+'</div>'+
+      '<div class="ltitle"><span class="gb-object" aria-hidden="true">'+gbLessonIcon(lesson.title+' '+lesson.section)+'</span><span class="lsec">'+lesson.section+'</span>'+lesson.title+tagH+'</div>'+
       '<div class="lcnt">'+statusIcon+remInLesson+'/'+activeInLesson+'</div>'+
       '<div class="ltog">▾</div>';
     hdr.addEventListener('click', function(){
@@ -4332,7 +4432,7 @@ function initLook(){
   let patterned=prefs.patterned!==false;
   const layout=document.getElementById('plan-layout'), type=document.getElementById('plan-type'), depth=document.getElementById('plan-depth');
   layout.value=prefs.layout==='list'?'list':'grid';
-  type.value=['plain','book'].includes(prefs.type)?prefs.type:'auto';
+  type.value=['plain','book','inter','nunito'].includes(prefs.type)?prefs.type:'auto';
   depth.checked=prefs.depth!==false;
   [layout,type,depth].forEach(control=>control.addEventListener('change',()=>paint(true)));
   function paint(save){
@@ -4347,6 +4447,7 @@ function initLook(){
     root.toggleAttribute('data-pattern',pattern.checked);
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===style)));
     syncThemeMeta();
+    if(save) document.dispatchEvent(new Event('gb-look-change'));
     if(save) try {localStorage.setItem(storageKey,JSON.stringify({style,patterned,layout:layout.value,type:type.value,depth:depth.checked}));} catch(e){}
   }
   buttons.forEach(b=>b.addEventListener('click',()=>{style=b.dataset.choice;paint(true)}));
@@ -6061,6 +6162,7 @@ function renderSmartPlan(){
   });
   h+='</div><div class="smart-small">Yalnızca gerçekten yaptığın kartlar sayılır. Gün içinde planın sıfırlanmaz.</div>';
   el.innerHTML=h;
+  if(phraseReady) gbStudio.refresh(next<0?null:r[next].which,planned>0&&complete===planned);
 }
 
 function renderProgress(){
@@ -6727,6 +6829,7 @@ function normalizeProdData(raw){
       t: e.t || 0,
       lat: Array.isArray(e.lat) ? e.lat.filter(function(x){ return typeof x === 'number'; }).slice(-5) : [],
       g: e.g || '',
+      studioStuck: Number(e.studioStuck) || 0,
       r: e.r || 0
     };
   });
@@ -6779,6 +6882,11 @@ function mergeProdLog(local, cloud){
     var ks = Array.from(new Set((l.k || []).concat(c.k || [])));
     if(n > (c.n || 0) || nw > (c.nw || 0) || ks.length > (c.k || []).length) localNewer = true;
     out[k] = { n:n, nw:nw };
+    for(const field of ['studioFluent','studioRated']){
+      const value=Math.max(l[field]||0,c[field]||0);
+      if(value)out[k][field]=value;
+      if(value>(c[field]||0))localNewer=true;
+    }
     if(ks.length) out[k].k = ks;
   });
   return { data: out, localNewer: localNewer };
@@ -8923,9 +9031,12 @@ function recordSpeakingAttempt(key, grade, again, latency, newDaily) {
   }
   if (latency !== null) entry.lat = (entry.lat || []).concat([latency]).slice(-5);
   entry.t = Date.now();
+  if(grade==='t')entry.studioStuck=(entry.studioStuck||0)+1;
   prodData[key] = entry;
   var day = dateKey(), log = prodLog[day] || {n:0, nw:0};
   log.n = (log.n || 0) + 1;
+  log.studioRated=(log.studioRated||0)+1;
+  if(grade==='a')log.studioFluent=(log.studioFluent||0)+1;
   if (isNew && newDaily) log.nw = (log.nw || 0) + 1;
   log.k = log.k || [];
   if (!log.k.includes(key)) log.k.push(key);
@@ -9091,7 +9202,7 @@ function focusMeaningBox(key, text, cue) {
   if (text) return '<div class="' + (cue ? 'focus-cue' : 'focus-gloss') + '"><p class="focus-label">' +
     (cue ? 'Türkçe ipucun' : 'Türkçesi') + '</p>' + focusText(text, 'tr', cue ? 'focus-cue-text' : 'focus-meaning') + '</div>';
   return '<div class="focus-gloss" data-meaning-key="' + escHtml(key) + '"><p class="focus-label">Türkçe ipucun</p>' +
-    '<p class="focus-meaning-status" role="status">Çeviri aranıyor…</p>' +
+    '<p class="focus-meaning-status" aria-busy="true" role="status">Çeviri aranıyor…</p>' +
     '<label for="focus-own-cue" class="focus-input-label">Kendi Türkçe ipucunu yaz</label>' +
     '<input type="text" id="focus-own-cue" maxlength="350" autocomplete="off"> ' +
     focusButton('save-cue','İpucunu kaydet','quiet') + '</div>';
@@ -9103,6 +9214,7 @@ function loadVisiblePhraseMeaning(key) {
   var profile = activeProfile;
   getPromptTr(key).then(function(result) {
     if (!box.isConnected || focusKey !== key || activeProfile !== profile) return;
+    box.querySelector('.focus-meaning-status').removeAttribute('aria-busy');
     if (result && result.text) {
       if (box.querySelector('input').value || box.contains(document.activeElement)) {
         box.querySelector('.focus-meaning-status').textContent = result.text;
@@ -9137,6 +9249,7 @@ function renderPhraseScreen(moveFocus) {
   shell.dataset.stage = practice ? phraseWork[focusKey].stage : '';
   var dayTools = document.getElementById('today-tools');
   dayTools.hidden = practice || finished;
+  document.getElementById('gb-restore').hidden = dayTools.hidden || !document.documentElement.hasAttribute('data-look');
   shell.hidden = !dayTools.hidden;
   shell.innerHTML = practice ? phrasePractice(focusKey) : finished ? phraseFinish(focusKey) : '';
   if (practice) loadVisiblePhraseMeaning(focusKey);
@@ -9214,6 +9327,174 @@ function bindPhraseControls() {
   });
 
 }
+
+const gbStudio=(()=>{
+ const $=id=>document.getElementById(id), storage='gb-main-studio-61';
+ const labels={'gb-start':'Günlük hedef','smart-plan-card':'Günlük plan','gb-links':'Kısayollar','gb-route':'Öğrenme yolu','gb-week':'Haftalık gelişim','focus-tools':'Serbest çalışma','focus-stats':'İlerlemem'};
+ const ids=Object.keys(labels);
+ const options={
+ home:['Ana sayfa','Günlük','Kontrol paneli','Minimal','Özel'],
+ columns:['Sütun','Otomatik','Tek','Çift'],
+ icon:['Simge','Kabartmalı','Çizgisel','Renkli'],
+ card:['Kart','Gölgeli','Düz','Kabartmalı'],
+ radius:['Köşeler','Temaya göre','Keskin','Yuvarlak','Oval'],
+ space:['Yoğunluk','Normal','Kompakt','Ferah'],
+ motion:['Hareket','Hafif','Kapalı','Normal'],
+ bg:['Zemin','Temaya göre','Düz','Geçişli'],
+ color:['Vurgu','Temaya göre','Petrol','Mor','Kiremit','Özel'],
+ guide:['Kılavuz','Göster','Gizle']
+ };
+ const defaults=()=>({order:ids.slice(),pin:[],hide:[],wide:[],hex:'#13685C',...Object.fromEntries(Object.keys(options).map(k=>[k,0]))});
+ let cfg=defaults(),drag='',last='';
+ function restore(raw){
+  const c=defaults();
+  for(const k in options)if(Number.isInteger(raw[k])&&raw[k]>=0&&raw[k]<options[k].length-1)c[k]=raw[k];
+  for(const k of ['order','pin','hide','wide'])if(Array.isArray(raw[k]))c[k]=[...new Set(raw[k].filter(id=>ids.includes(id)))];
+  c.order=[...new Set([...c.order,...ids])];
+  if(c.hide.length===ids.length)c.hide=[];
+  if(/^#[0-9a-f]{6}$/i.test(raw.hex))c.hex=raw.hex;
+  return c;
+ }
+ function sequence(){
+  const order=cfg.home===1?['gb-start','gb-links','gb-week','smart-plan-card','gb-route','focus-tools','focus-stats']:cfg.home===2?['gb-start','smart-plan-card','focus-tools']:cfg.home===3?cfg.order:ids;
+  return cfg.home===3?order.filter(k=>!cfg.hide.includes(k)).sort((a,b)=>Number(cfg.pin.includes(b))-Number(cfg.pin.includes(a))):order;
+ }
+ function apply(){
+  const root=document.documentElement,home=$('today-tools'),classic=!root.hasAttribute('data-look');
+  const seq=classic?['smart-plan-card','focus-tools','focus-stats']:sequence();
+  const double=cfg.columns===2||(!cfg.columns&&[1,3].includes(cfg.home));
+  home.classList.toggle('gb-double',double&&!classic);
+  for(const k in options)root.setAttribute('data-ui-'+k,cfg[k]);
+  root.toggleAttribute('data-depth',cfg.icon===0);
+  root.style.removeProperty('--custom-cta');
+  if(cfg.color){
+   let hex=['','#006659','#5941ae','#a13e23',cfg.hex][cfg.color];
+   let rgb=hex.match(/\w\w/g).map(v=>parseInt(v,16));
+   const lum=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};
+   while(rgb.map(lum).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)>.18)rgb=rgb.map(n=>Math.floor(n*.95));
+   root.style.setProperty('--custom-cta','rgb('+rgb.join(',')+')');
+  }
+  for(const id of ids){
+   const el=$(id);el.hidden=!seq.includes(id);
+   el.classList.toggle('gb-wide',cfg.home===3?cfg.wide.includes(id):['smart-plan-card','focus-stats','focus-tools'].includes(id));
+  }
+  for(const id of seq)home.appendChild($(id));
+  $('gb-choices').hidden=classic;
+  $('gb-custom').hidden=cfg.home!==3;
+  $('gb-color-label').hidden=cfg.color!==4;
+  $('gb-restore').hidden=classic;
+ }
+ function save(){
+  try{localStorage.setItem(storage,JSON.stringify(cfg))}catch(e){}
+  apply();
+ }
+ function draw(){
+  $('gb-fields').innerHTML=Object.entries(options).map(([k,a])=>'<label>'+a[0]+'<select data-key="'+k+'">'+a.slice(1).map((v,i)=>'<option value="'+i+'" '+(cfg[k]===i?'selected':'')+'>'+v+'</option>').join('')+'</select></label>').join('');
+  $('gb-hex').value=cfg.hex;
+  $('gb-order').innerHTML=cfg.order.map((id,i)=>'<div draggable="true" data-row="'+id+'"><b>⠿ '+labels[id]+'</b><div>'+
+   [['up','↑','Yukarı'],['down','↓','Aşağı'],['pin','Sabitle'],['wide','Tam satır'],['hide','Gizle']].map(([k,t,aria])=>'<button type="button" aria-label="'+labels[id]+' '+(aria||t)+'" data-op="'+k+'" '+(aria?((i===0&&k==='up'||i===ids.length-1&&k==='down')?'disabled':''):'aria-pressed="'+cfg[k].includes(id)+'"')+'>'+t+'</button>').join('')+'</div></div>').join('');
+ }
+ function move(id,to){
+  if(!ids.includes(id)||to<0||to>=ids.length)return;
+  cfg.order.splice(cfg.order.indexOf(id),1);cfg.order.splice(to,0,id);draw();save();
+ }
+ function init(){
+  try{cfg=restore(JSON.parse(localStorage.getItem(storage))||{})}catch(e){}
+  try{if(!localStorage.getItem(storage)&&!$('plan-depth').checked)cfg.icon=1}catch(e){}
+  $('gb-fields').onchange=e=>{cfg[e.target.dataset.key]=Number(e.target.value);save()};
+  $('gb-hex').oninput=e=>{cfg.hex=e.target.value;save()};
+  $('gb-reset').onclick=()=>{cfg=defaults();draw();save()};
+  const order=$('gb-order');
+  order.onclick=e=>{
+   const op=e.target.dataset.op;if(!op)return;
+   const id=e.target.closest('[data-row]').dataset.row;
+   if(op==='up'||op==='down')move(id,cfg.order.indexOf(id)+(op==='up'?-1:1));
+   else{
+    const a=cfg[op];
+    if(a.includes(id))a.splice(a.indexOf(id),1);
+    else if(op!=='hide'||a.length<ids.length-1)a.push(id);
+    else return;
+    draw();save();
+   }
+   order.querySelector('[data-row="'+id+'"] [data-op="'+op+'"]').focus();
+  };
+  order.ondragstart=e=>{drag=e.target.closest('[data-row]').dataset.row;e.dataTransfer.setData('text/plain',drag)};
+  order.ondragover=e=>{if(drag)e.preventDefault()};
+  order.ondrop=e=>{e.preventDefault();const row=e.target.closest('[data-row]');if(row&&drag)move(drag,cfg.order.indexOf(row.dataset.row));drag=''};
+  order.ondragend=()=>{drag=''};
+  $('gb-route').onchange=e=>{if(e.target.id==='gb-target'){try{localStorage.setItem('gb-target-lesson-'+activeProfile,e.target.value)}catch(e){}map();$('gb-target').focus()}};
+  draw();apply();
+ }
+ function week(offset){
+  let minutes=0,speech=0,fluent=0,rated=0;
+  for(let i=offset;i<offset+7;i++){
+   const k=dateKey(addDays(today(),-i)),log=prodLog[k]||{};
+   minutes+=Number(getMergedMins(k))||0;speech+=Number(log.n)||0;
+   fluent+=Number(log.studioFluent)||0;rated+=Number(log.studioRated)||0;
+  }
+  return {minutes,speech,fluent,rated};
+ }
+ function comparison(title,a,b){
+  const max=Math.max(a,b,1);
+  return '<div class="gb-bars"><strong>'+title+'</strong>'+[a,b].map((n,i)=>'<div><span>'+(i?'Önceki 7 gün':'Son 7 gün')+'</span><i><em style="width:'+100*n/max+'%"></em></i><b>'+n+'</b></div>').join('')+'</div>';
+ }
+ function report(){
+  const a=week(0),b=week(7);
+  $('gb-week').innerHTML='<h2>'+ic('chart')+' Haftalık gelişim</h2>'+comparison('Çalışma süresi · dk',a.minutes,b.minutes)+comparison('Konuşma denemesi',a.speech,b.speech)+
+   (a.rated||b.rated?comparison('Akıcı olarak işaretlenen',a.fluent,b.fluent)+'<small>v61 ile kaydedilen denemeler. Son 7 gün '+a.fluent+'/'+a.rated+', önceki 7 gün '+b.fluent+'/'+b.rated+'.</small>':'')+
+   '<small>Süreye ortak çalışmalar da dahildir. Konuşma sayıları seçili profile aittir.</small>';
+ }
+ function goalLesson(){
+  try{return localStorage.getItem('gb-target-lesson-'+activeProfile)||''}catch(e){return ''}
+ }
+ function map(){
+  let count=0,finished=0,late=0,due=0;
+  learned.forEach(k=>{if(!phraseAvailable(k))return;count++;const r=getRep(k);if(r){if(r.status==='cm')finished++;if(r.status==='ov')late++;if(r.status==='td')due++}});
+  const keys=Object.keys(prodData).filter(phraseAvailable), hard=keys.filter(k=>['t','y'].includes(prodData[k].g)).sort((a,b)=>(prodData[b].studioStuck||0)-(prodData[a].studioStuck||0)||prodData[b].t-prodData[a].t);
+  const goal=goalLesson();
+  let selected='',options='<option value="">Tüm dersler</option>';
+  const items=lessons.map(l=>{
+   const pool=l.sentences.map((s,i)=>l.id+'-'+i).filter(phraseAvailable);
+   if(!pool.length)return '';
+   const n=pool.filter(k=>learned.has(k)).length;
+   const chosen=String(l.id)===goal;
+   options+='<option value="'+Number(l.id)+'" '+(chosen?'selected':'')+'>'+escHtml(l.title)+'</option>';
+   if(chosen)selected='<button type="button" class="gb-primary" data-lesson="'+Number(l.id)+'">'+escHtml(l.title)+' · '+n+'/'+pool.length+' ezberlendi →</button>';
+   return '<button type="button" data-lesson="'+Number(l.id)+'"><span>'+escHtml(l.title)+'</span><progress max="'+pool.length+'" value="'+n+'"></progress><b>'+n+'/'+pool.length+'</b></button>';
+  }).join('');
+  $('gb-route').innerHTML='<h2>'+ic('flag-gb')+' Öğrenme yolu</h2><div class="gb-milestones">'+
+   ['Ezberlenen','Tekrar sürecinde','Tekrarı biten'].map((t,i)=>'<button type="button" data-go="'+(i?'repeat':'learned')+'"><b>'+[count,count-finished,finished][i]+'</b>'+t+'</button>').join('')+
+   '</div><p>'+late+ ' gecikmiş · '+due+' bugün · '+prodDueKeys().length+' konuşma tekrarı</p><small>Tekrar önceliği geciken ve bugün sırası gelen kalıplara göre belirlenir.</small>'+
+   '<label class="gb-target">Odak dersim<select id="gb-target">'+options+'</select></label>'+selected+
+   '<details><summary>Zorlandığım kalıplar ('+hard.length+')</summary><small>Son notu Takıldım veya Yavaş olanlar. Takılma sayıları v61’den itibaren.</small>'+
+   hard.map(k=>'<button type="button" data-hard="'+escHtml(k)+'"><span lang="nl">'+escHtml(SMAP[k].nl)+'</span><small>'+(prodData[k].g==='t'?'Takıldım':'Yavaş')+' · '+(Number(prodData[k].studioStuck)||0)+' kez takıldım</small></button>').join('')+
+   '</details><details><summary>Derslere göre ezber durumu</summary>'+items+'</details>';
+ }
+ function refresh(which,finished){
+  if(!activeProfile||!phraseReady)return;
+  const n=Number(getMergedCount(dateKey()))||0, streak=calcStreak(),goal=Number(dailyGoal)||1;
+  const back=Object.keys(phraseWork).filter(k=>phraseAvailable(k)&&phraseWork[k].stage!=='done'&&phraseWork[k].skipDay!==dateKey()).sort((a,b)=>phraseWork[b].u-phraseWork[a].u)[0];
+  const badge=finished?'Plan tamam':n>=goal?'Hedef tamam':streak>=3?streak+' günlük seri':'';
+  const marker=activeProfile+dateKey()+badge;
+  $('gb-start').innerHTML='<h2>'+ic('target')+' Bugün</h2><div class="gb-score"><strong>'+n+' / '+goal+'</strong> günlük hedef · '+streak+' gün seri</div><progress max="'+goal+'" value="'+Math.min(goal,n)+'"></progress>'+
+  (badge?'<p class="gb-medal '+(marker!==last?'gb-earned':'')+'">'+ic('trophy')+' '+badge+'</p>':'')+
+  '<button class="gb-primary" type="button" '+(back?'data-resume="'+escHtml(back)+'"':which?'data-next="'+which+'"':'data-go="study"')+'>'+ic('play')+(back?' Yarım kalan kalıba dön':which?' Sıradaki göreve geç':' Dersleri aç')+'</button>';
+  last=marker;report();map();
+ }
+ function click(e){
+  const b=e.target.closest('.gb-box button');if(!b)return;
+  const d=b.dataset;
+  if(d.go)gbNavigate(d.go);
+  if(d.resume)openPhrase(d.resume);
+  if(d.next)smartStart(d.next);
+  if(d.hard)startSpeak('keys',[d.hard]);
+  if(d.lesson){$('lsel').value=d.lesson;$('sbox').value='';prioFilt=null;lessonFilt='all';collapsedLessons.delete(Number(d.lesson));gbNavigate('study')}
+ }
+ return {init,apply,refresh,click};
+})();
+gbStudio.init();
+document.addEventListener('gb-look-change',gbStudio.apply);
+document.getElementById('today-tools').addEventListener('click',gbStudio.click);
 
 phraseReady = true;
 bindPhraseControls();
