@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict');
+const html = require('node:fs').readFileSync(process.argv[2]||'index.html','utf8');
+const extract = name => {const i=html.indexOf('function '+name+'(');assert(i>=0);return html.slice(i,html.indexOf('\n}',i)+2);};
+const names=['hasReviewedToday','smartKeys','smartRemaining','smartHeardRepeats','smartConfirmHeardRepeats','getUnmarkedHeardKeys','getUnmarkedListenKeys','refreshAfterRepeat'];
+const run = new Function('assert','console',names.map(extract).join('\n') + `
+let activeProfile='test',curTab='progress',smartListenLog={},learned=new Set(['a','b','c','d','e']),repData={a:{steps:[]},b:{steps:[]},c:{steps:[]},d:{steps:[]},e:{steps:[]}},listenHeard=['a','a','c','x'],listenQueue=['a','b','c','x'];
+let saves=0,renders=0,confirmed=false;
+const plan={kind:'repeat',due:['a','b','c','d','e','x']};
+const dateKey=(d=new Date())=>d.toDateString(),getSmartPlan=()=>plan,phraseAvailable=k=>k!=='x',getRep=k=>({status:k==='c'?'up':k==='d'?'cm':'td'});
+const initRep=()=>{},save=()=>saves++,keepScroll=fn=>fn(),renderRepeat=()=>{},refreshStudyIfVisible=()=>{},renderSmartPlan=()=>renders++;
+const window={confirm:()=>confirmed};
+smartListenLog[dateKey()]=['a','a','c','d','x'];
+repData.e.steps.push(new Date().toISOString());
+assert.deepEqual(smartHeardRepeats(plan),['a']);
+assert.deepEqual(getUnmarkedListenKeys(),['a','c']);
+smartConfirmHeardRepeats();assert.equal(saves,0);
+confirmed=true;smartConfirmHeardRepeats();assert.equal(saves,1);assert.equal(renders,1);assert.equal(repData.a.steps.length,1);assert.equal(repData.b.steps.length,0);
+smartConfirmHeardRepeats();assert.equal(saves,1);assert.equal(repData.a.steps.length,1);
+assert.deepEqual(smartHeardRepeats(plan),[]);
+assert.deepEqual(smartRemaining('repeat',plan),['b','c','d']);
+console.log('PASS actual heard, no skipped items, due-only confirmation, cancel, no double count, immediate plan refresh');
+`);
+run(assert,console);

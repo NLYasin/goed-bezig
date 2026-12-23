@@ -1,5 +1,11 @@
 # Goed Bezig değişiklik geçmişi
 
+## v63 · Günlük plan ve dinlenen hafıza kartları
+
+- Dinleme ve hafıza takvimi ayrı kalır. Bugün kayda geçen, henüz sayılmamış ve planın zamanı gelen hafıza kartları için günlük planda onay düğmesi gösterilir. Onaydan sonra tekrar tarihleri ve ana ekran sayacı güncellenir.
+- Dinleme bitişindeki toplu sayım yalnızca gerçekten çalınmış kartları kapsar. İleri atlanan veya seslendirilemeyen kartlar dahil edilmez. Aynı gün iki kez sayılmaz.
+- Mevcut dinleme kayıtları kullanılır; geçmiş tekrar verisi değiştirilmez. Yeni dış GitHub bağımlılığı yok. `node check-daily-repeat.cjs` ile regresyon senaryoları doğrulanır.
+
 ## v62 · Hazır görünümler ve canlı önizleme
 
 Ayarlar → Görünüm ve kişiselleştirme. Modern görünümde Panel günlük hedefi genişletir ve haftalık gelişimi tam satır gösterir. Odak sade ana sayfayı kullanır. Dinleyicinin geçmiş kayıtları korunur.
