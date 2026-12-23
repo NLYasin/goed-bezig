@@ -1,5 +1,13 @@
 # Goed Bezig değişiklik geçmişi
 
+## v62 · Hazır görünümler ve canlı önizleme
+
+Ayarlar → Görünüm ve kişiselleştirme. Modern görünümde Panel günlük hedefi genişletir ve haftalık gelişimi tam satır gösterir. Odak sade ana sayfayı kullanır. Dinleyicinin geçmiş kayıtları korunur.
+
+- Odak, Profesyonel, Yaratıcı, Defter, Gece ve Panel. Örnek kartın anlamı çalışma kaydı oluşturmadan açılır. Gece koyu temayı açar.
+- Ana sekmeler tarayıcının geri ve ileri düğmelerine bağlandı. Hareket azaltma ve görünür klavye odağı desteklenir.
+- İlk profil seçiminden önceki ayarlar cihazda gb-before62 anahtarına kaydedilir. İlk seçimden önceki görünüme dön düğmesi bu kaydı kullanır. Tam sürüm geri dönüşü için ilgili birleştirme commitini geri alıp önbellek numarasını yenile. Öğrenme verisini temizleme.
+
 ## Ana uygulama · v55–v61
 
 [Ayrıntılı proje hafızası ve GitHub kaynakları](MEMORY.md)
