@@ -1,5 +1,17 @@
 # Goed Bezig — Tasarım Kuralları
 
+## v62 · Hazır görünümler ve canlı önizleme
+
+Ayarlar → Görünüm ve kişiselleştirme. Modern görünümde Panel günlük hedefi genişletir ve haftalık gelişimi tam satır gösterir. Odak sade ana sayfayı kullanır. Dinleyicinin geçmiş kayıtları korunur.
+
+- Odak, Profesyonel, Yaratıcı, Defter, Gece ve Panel. Örnek kartın anlamı çalışma kaydı oluşturmadan açılır. Gece koyu temayı açar.
+- Ana sekmeler tarayıcının geri ve ileri düğmelerine bağlandı. Hareket azaltma ve görünür klavye odağı desteklenir.
+- İlk profil seçiminden önceki ayarlar cihazda gb-before62 anahtarına kaydedilir. İlk seçimden önceki görünüme dön düğmesi bu kaydı kullanır. Tam sürüm geri dönüşü için ilgili birleştirme commitini geri alıp önbellek numarasını yenile. Öğrenme verisini temizleme.
+
+[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) ile sade ekran, görsel öncelik, boşluk ve katmanlı kart örneklerini değerlendirdik. [Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) ve [denetim kuralları](https://github.com/vercel-labs/web-interface-guidelines/blob/main/command.md) klavye odağı, hareket ve gezinme için referanstır. Uygulama bu depolardan uzaktan kod çalıştırmaz.
+
+Her sürümde depo kökünde `node check-design.cjs` çalıştır. Bu test sözdizimini, geçiş kurallarını, profil seçimini, gece modunu, örnek kartı, tercihleri geri yüklemeyi ve tarayıcı geçmişini taklit edilmiş DOM ile denetler. Ayrıca dar ve geniş ekranda uzun bir Hollandaca ifadeyi, klavyeyle gezinmeyi ve koyu temayı tarayıcıda gözden geçir.
+
 ## Güncel davranışlar
 
 - 700 px ve altında cümle kartında Çalış, Dinle, Ezberledim, Sil ve Diğer işlemler doğrudan görünür ve dar ekranlarda alt satıra geçebilir. Sil düğmesinde simge ve metin birlikte görünür. Diğer işlemler açıldığında ikincil eylemlerin metinleri görünür. Masaüstünde sekiz işlem doğrudan erişilebilir.
