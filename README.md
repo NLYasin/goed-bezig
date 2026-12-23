@@ -8,8 +8,10 @@ Hollandaca kalıpları dinlemek, ezberlemek, sesli üretmek ve aralıklı tekrar
 | Kayıtlar | Profil ve Firebase eşitlemesi | Cihazda tek yerel profil |
 | Ses | Çevrimiçi ses hizmeti | Paylaşılan Edge TTS hizmeti |
 | Kurulum ve çevrimdışı kullanım | [manifest.json](manifest.json), [sw.js](sw.js) | [personal/manifest.json](personal/manifest.json), [personal/sw.js](personal/sw.js) |
-| Ekrandaki sürüm | v54 | v54 Personal |
-| Uygulama önbelleği | `goed-bezig-v57-visible-delete` | `goed-bezig-personal-v58-vaste-voorzetsels` |
+| Ekrandaki sürüm | v55 | v54 Personal |
+| Uygulama önbelleği | `goed-bezig-v58-design-styles` | `goed-bezig-personal-v58-vaste-voorzetsels` |
+
+Ana uygulamada Ayarlar → Tasarım stili bölümünden Sade (varsayılan), Sıcak, Canlı veya Klasik seçilebilir. Klasik önceki görünümü geri getirir. Stil ve desen tercihi tarayıcıya özeldir ve profiller arasında paylaşılır.
 
 ## Çalıştırma ve bakım
 
