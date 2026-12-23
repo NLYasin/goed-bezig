@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v55 · İkonlu Kartlar</title>
+<title>Goed Bezig v56 · İkonlu Kartlar</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -1937,6 +1937,47 @@ document.addEventListener('DOMContentLoaded',function(){
 .look-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:var(--text)}
 .look-check input{width:19px;height:19px;accent-color:var(--cta)}
 </style>
+<style id="gb-plan-design">
+.plan-summary,.route-icon{display:none}
+[data-look] .plan-summary{display:flex;align-items:center;gap:1rem;margin:0 0 1rem}
+[data-look] .smart-overall,[data-look] .smart-head .pill,[data-look] .route-number{display:none}
+[data-look] .route-icon{display:inline-flex}
+.route-icon .ic{width:1em;height:1em}
+.plan-ring{display:grid;place-items:center;flex:none;width:4.25rem;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--accent) var(--portion),var(--tag) 0)}
+.plan-ring b{display:grid;place-items:center;width:calc(100% - 12px);aspect-ratio:1;border-radius:50%;background:var(--surface);font-size:.92rem;font-variant-numeric:tabular-nums}
+.plan-summary small{display:block;color:var(--muted);margin-top:.2rem}
+.plan-summary strong{font-size:1rem;color:var(--text)}
+[data-look] .smart-step{border-radius:var(--curve);overflow-wrap:anywhere}
+[data-look] .smart-step.smart-next{box-shadow:inset 3px 0 var(--cta);background:color-mix(in srgb,var(--tag) 32%,var(--surface))}
+[data-look] .smart-item-track{max-width:none;height:6px}
+[data-look] .smart-status{border-radius:30%;color:var(--accent)}
+[data-look] .smart-status .ic{stroke-width:1.9}
+[data-look][data-depth] .smart-step:not(.smart-none) .smart-status{
+ color:white;background:linear-gradient(145deg,color-mix(in srgb,var(--tile) 70%,white),var(--tile) 62%);
+ box-shadow:inset 1px 2px 2px #ffffff52,inset -2px -3px 3px #0002,0 3px 0 color-mix(in srgb,var(--tile) 75%,black),0 5px 8px #0002}
+.smart-step{--tile:#196a9e}
+.smart-step[data-task=speak]{--tile:#7446b0}
+.smart-step[data-task=tf]{--tile:#ad4b21}
+.smart-step[data-task=listen]{--tile:#00746b}
+.smart-step.smart-done{--tile:#28704a}
+[data-look][data-layout=list] .smart-plan-rows{grid-template-columns:1fr;gap:0}
+[data-look][data-layout=list] .smart-step{border:0;border-bottom:1px solid var(--border);border-radius:0;padding-block:10px}
+[data-look][data-layout=list] .smart-step-desc{display:none}
+[data-look][data-layout=list] .smart-item-track{max-width:19rem}
+[data-look][data-layout=list] .smart-step.smart-next{border-radius:8px}
+[data-look][data-type=book]{--font-display:Fraunces,Georgia,serif}
+[data-look][data-type=plain]{--font-display:var(--font-ui)}
+[data-look]:is([data-type=plain],[data-type=book]) :is(.sp-nl,.focus-phrase,.focus-answer-nl,.focus-cue-text){font-family:var(--font-display)}
+.plan-settings{display:grid;gap:10px;margin-top:12px}
+.plan-settings label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:.92rem}
+.plan-settings select{min-height:44px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:0 10px;font:inherit;max-width:100%}
+@media(min-width:650px){[data-look] .focus-route li:not(:last-child)::after{content:"";height:2px;width:clamp(.65rem,2vw,2rem);background:var(--border);margin-left:.3rem}
+[data-look] .focus-route li.complete::after{background:var(--green)}}
+@media(max-width:390px){[data-look] .smart-step{grid-template-columns:34px minmax(0,1fr)}
+[data-look] .smart-step button{grid-column:2;width:100%}
+[data-look] .smart-step button:disabled{display:none}
+[data-look] .plan-summary{gap:.65rem}}
+</style>
 </head>
 <body>
 
@@ -1946,6 +1987,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <symbol id="i-flag-gb" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
 <symbol id="i-more-gb" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></symbol>
+  <symbol id="i-adapt" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
   <symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></symbol>
   <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3"/><path d="M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3"/></symbol>
@@ -2011,7 +2053,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="htop">
     <div>
       <div class="logo"><span class="brand-tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>Goed Bezig</div>
-      <div class="sub">Hollandaca kalıp çalışması · v55</div>
+      <div class="sub">Hollandaca kalıp çalışması · v56</div>
     </div>
     <div class="stats">
       <button class="pill profile-pill" id="active-profile-pill" onclick="showProfilePicker()" title="Profili değiştir"><svg class="ic"><use href="#i-user"/></svg> <span id="active-profile-name">—</span><span class="sync-indicator offline" id="sync-dot" title="Senkron durumu"></span></button>
@@ -2471,6 +2513,11 @@ document.addEventListener('DOMContentLoaded',function(){
         <button type="button" data-choice="classic"><span style="--a:#1f3a6b;--b:#b8491a;--c:#efe9dc"></span>Klasik</button>
       </div>
       <label class="look-check"><input type="checkbox" id="look-pattern">Arka plan deseni</label>
+      <div class="plan-settings" id="plan-settings">
+        <label>Günlük plan<select id="plan-layout"><option value="grid">Kartlar</option><option value="list">Kısa liste</option></select></label>
+        <label>Başlık ve kalıp yazısı<select id="plan-type"><option value="auto">Temaya göre</option><option value="plain">Sade · Manrope</option><option value="book">Kitap · Fraunces</option></select></label>
+        <label class="look-check">Kabartmalı görev simgeleri<input type="checkbox" id="plan-depth"></label>
+      </div>
       <div class="setting-desc">Klasik, önceki tasarıma döner. Seçimin bu cihazda saklanır.</div>
     </div>
 
@@ -4283,15 +4330,24 @@ function initLook(){
   try { prefs=JSON.parse(localStorage.getItem(storageKey)) || {}; } catch(e){}
   let style=buttons.some(b=>b.dataset.choice===prefs.style)?prefs.style:'sade';
   let patterned=prefs.patterned!==false;
+  const layout=document.getElementById('plan-layout'), type=document.getElementById('plan-type'), depth=document.getElementById('plan-depth');
+  layout.value=prefs.layout==='list'?'list':'grid';
+  type.value=['plain','book'].includes(prefs.type)?prefs.type:'auto';
+  depth.checked=prefs.depth!==false;
+  [layout,type,depth].forEach(control=>control.addEventListener('change',()=>paint(true)));
   function paint(save){
     if(style==='classic') root.removeAttribute('data-look');
     else root.dataset.look=style;
+    root.dataset.layout=layout.value;
+    root.dataset.type=type.value;
+    root.toggleAttribute('data-depth',depth.checked);
+    document.getElementById('plan-settings').hidden=style==='classic';
     pattern.disabled=style==='classic';
     pattern.checked=!pattern.disabled && patterned;
     root.toggleAttribute('data-pattern',pattern.checked);
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===style)));
     syncThemeMeta();
-    if(save) try {localStorage.setItem(storageKey,JSON.stringify({style,patterned}));} catch(e){}
+    if(save) try {localStorage.setItem(storageKey,JSON.stringify({style,patterned,layout:layout.value,type:type.value,depth:depth.checked}));} catch(e){}
   }
   buttons.forEach(b=>b.addEventListener('click',()=>{style=b.dataset.choice;paint(true)}));
   pattern.addEventListener('change',()=>{patterned=pattern.checked;paint(true)});
@@ -5978,18 +6034,24 @@ function renderSmartPlan(){
   var next=r.findIndex(function(x){return x.left>0;});
   var h='<div class="smart-kicker">'+escHtml(dateLabel)+'</div>'+
     '<div class="smart-head"><h1 id="daily-plan-title" class="prog-card-title">Günlük planım</h1><span class="pill">'+complete+'/'+planned+' bitti</span></div>'+
-    '<div class="smart-caption">'+(next===-1?'Bugünkü planın tamamlandı. İstersen serbest çalışabilirsin.':'Kaldığın yerden devam et. Yaklaşık 15–20 dakikalık kişisel çalışma.')+'</div>'+
+    '<div class="smart-caption">'+(!planned?'Bugün için planlanmış görev yok.':next===-1?'Bugünkü planın tamamlandı. İstersen serbest çalışabilirsin.':'Kaldığın yerden devam et. Yaklaşık 15–20 dakikalık kişisel çalışma.')+'</div>'+
     '<div class="smart-overall" role="progressbar" aria-label="Bugünkü plan" aria-valuenow="'+complete+'" aria-valuemin="0" aria-valuemax="'+Math.max(1,planned)+'"><span style="width:'+(planned?complete/planned*100:0)+'%"></span></div>';
   var names={repeat:'Hafıza tekrarı',new:'Yeni kalıp',speak:'Sesli üretim',tf:'Dönüştür',listen:'Dinleme'};
   var descriptions={repeat:'Zamanı gelen kartlar · 3 dk',new:'Yeni bir cümle · 3 dk',speak:'Hollandaca söyle · 5 dk',tf:'Yapıyı değiştir · 5 dk',listen:'Dinleyerek pekiştir · 3–5 dk'};
-  var icons={repeat:'repeat',new:'book',speak:'microphone',tf:'repeat',listen:'headphones'};
+  var icons={repeat:'repeat',new:'book',speak:'microphone',tf:'adapt',listen:'headphones'};
+  const totalTasks=r.reduce((n,x)=>n+x.total,0);
+  const doneTasks=r.reduce((n,x)=>n+x.done,0);
+  const portion=totalTasks ? Math.floor(100*doneTasks/totalTasks) : 0;
+  if(totalTasks) h+='<div class="plan-summary"><div class="plan-ring" style="--portion:'+portion+'%"><b>%'+portion+'</b></div>'+
+    '<div><strong>'+doneTasks+' / '+totalTasks+' görev tamamlandı</strong><small>'+
+    (next<0?'Tüm bölümler bitti.':complete+' / '+planned+' bölüm bitti · Sırada '+names[r[next].which].toLocaleLowerCase('tr-TR'))+'</small></div></div>';
   h+='<div class="smart-plan-rows">';
   r.forEach(function(x,i){
     var done=x.left===0,none=x.total===0;
     var label=none?'Bugün gerekli değil':done?'✓ '+x.total+'/'+x.total+' yapıldı':x.done+'/'+x.total+' yapıldı';
     var action=none?'—':done?'Bitti':x.done?'Devam et':'Başla';
     var pct=x.total?Math.min(100,x.done/x.total*100):100;
-    h+='<div class="smart-step'+(done?' smart-done':'')+(none?' smart-none':'')+(i===next?' smart-next':'')+'">'+
+    h+='<div class="smart-step'+(done?' smart-done':'')+(none?' smart-none':'')+(i===next?' smart-next':'')+'" data-task="'+x.which+'">'+
       '<div class="smart-status" aria-hidden="true">'+(none?'–':done?ic('check'):ic(icons[x.which]))+'</div>'+
       '<div class="smart-step-text"><div class="smart-step-title">'+names[x.which]+'</div>'+
       '<div class="smart-step-desc">'+descriptions[x.which]+'</div>'+
@@ -8959,7 +9021,7 @@ function focusRoute(stage) {
   return '<ol class="focus-route" aria-label="Kalıp çalışmasının adımları">' + stages.map(function(s,i) {
     var active = i === current, done = stage === 'done' || (current >= 0 && i < current);
     return '<li' + (active ? ' aria-current="step"' : '') + (done ? ' class="complete"' : '') +
-      '><span aria-hidden="true">' + (done ? ic('check') : (i + 1)) + '</span>' + s[1] + '</li>';
+      '><span aria-hidden="true">' + (done ? ic('check') : '<span class="route-number">'+(i+1)+'</span><span class="route-icon">'+ic(['book','microphone','adapt'][i])+'</span>') + '</span>' + s[1] + '</li>';
   }).join('') + '</ol>';
 }
 
