@@ -8,12 +8,18 @@ Hollandaca kalıpları dinlemek, ezberlemek, sesli üretmek ve aralıklı tekrar
 | Kayıtlar | Profil ve Firebase eşitlemesi | Cihazda tek yerel profil |
 | Ses | Çevrimiçi ses hizmeti | Paylaşılan Edge TTS hizmeti |
 | Kurulum ve çevrimdışı kullanım | [manifest.json](manifest.json), [sw.js](sw.js) | [personal/manifest.json](personal/manifest.json), [personal/sw.js](personal/sw.js) |
-| Ekrandaki sürüm | v56 | v54 Personal |
-| Uygulama önbelleği | `goed-bezig-v59-plan-design` | `goed-bezig-personal-v58-vaste-voorzetsels` |
+| Ekrandaki sürüm | v61 | v54 Personal |
+| Uygulama önbelleği | `goed-bezig-v60-home-studio` | `goed-bezig-personal-v58-vaste-voorzetsels` |
 
 Ana uygulamada Ayarlar → Tasarım stili bölümünden Sade (varsayılan), Sıcak, Canlı veya Klasik seçilebilir. Klasik önceki görünümü geri getirir. Stil ve desen tercihi tarayıcıya özeldir ve profiller arasında paylaşılır.
 
-Günlük plan halkası, tüm bölümlerdeki tamamlanan görev sayısını toplam görev sayısına böler. Bölüm sayısı ayrıca gösterilir. Ayarlar → Tasarım stili altında kartlar veya kısa liste, başlık ve kalıp yazısı ve kabartmalı simgeler seçilebilir. Klasik görünüm bu seçenekleri geçici olarak devre dışı bırakır.
+Günlük plan halkası, tüm bölümlerdeki tamamlanan görev sayısını toplam görev sayısına böler. Bölüm sayısı ayrıca gösterilir. Ayarlar → Tasarım stili altında kartlar veya kısa liste, başlık ve kalıp yazısı ve yazı stilleri seçilebilir. Klasik görünüm bu seçenekleri geçici olarak devre dışı bırakır.
+
+## v61 ana ekranı
+
+Ayarlar → Görünüm ve kişiselleştirme bölümünde Günlük, Kontrol paneli, Minimal veya Özel düzen seçilir. Özel düzende kartlar sürüklenebilir veya oklarla taşınabilir. Sabitle, Tam satır ve Gizle seçenekleri bulunur. Sıfırlama bu menüdeki tercihleri geri alır. Klasik görünüm eski ana ekranı kullanır. Odak dersim seçimi profil başına bu tarayıcıda saklanır.
+
+Haftalık gelişim bugünü içeren yedi günü önceki yedi günle karşılaştırır. Takılma ve akıcılık sayaçları v61 ile başlar. Aynı gün birden fazla cihazda çevrimdışı çalışılırsa mevcut eşitleme mantığı günlük toplamların büyüğünü alır. Gecikme bilgisi tekrar takvimine dayanır.
 
 ## Çalıştırma ve bakım
 
