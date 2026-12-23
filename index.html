@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v62 · Görünüm profilleri</title>
+<title>Goed Bezig v63 · Günlük tekrar takibi</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -2054,6 +2054,7 @@ document.addEventListener('DOMContentLoaded',function(){
 @media(prefers-reduced-motion:reduce){body *{animation:none!important;transition:none!important}}
 [data-look][data-ui-motion="1"] body *{animation:none!important;transition:none!important}
 </style>
+<style>.smart-heard63{margin-top:12px;padding:14px;border:1px solid var(--border);background:var(--card);border-radius:14px;color:var(--text);line-height:1.45}.smart-heard63 p{margin:5px 0 10px;color:var(--muted);font-size:.88rem}.smart-heard63 button{min-height:44px;width:100%;border:1px solid var(--border);border-radius:10px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;cursor:pointer;padding:9px}</style>
 </head>
 <body>
 
@@ -4641,6 +4642,7 @@ function refreshAfterRepeat(){
     renderRepeat();
     if(curTab==='learned') renderLearned();
     refreshStudyIfVisible();
+    if(curTab==='progress') renderSmartPlan();
   });
 }
 
@@ -5586,15 +5588,7 @@ function markCurrentListenRep(){
 // ── DİNLEME BİTİŞ EKRANI + TOPLU TEKRAR SAYMA ────────────────────────────
 // Kuyruktaki, bugün henüz tekrarı sayılmamış ezberlenmiş cümleler
 function getUnmarkedListenKeys(){
-  var seen = {}, out = [];
-  listenQueue.forEach(function(k){
-    if(seen[k]) return;
-    seen[k] = true;
-    if(!learned.has(k)) return;
-    if(hasReviewedToday(k)) return;
-    out.push(k);
-  });
-  return out;
+  return getUnmarkedHeardKeys();
 }
 
 // Tek dokunuşla kuyruktaki tüm cümlelerin bugünkü tekrarını işaretle.
@@ -5659,7 +5653,7 @@ function noteListenHeard(key){
   updateHeardBtn();
 }
 function getUnmarkedHeardKeys(){
-  return listenHeard.filter(function(k){ return learned.has(k) && !hasReviewedToday(k); });
+  return Array.from(new Set(listenHeard)).filter(function(k){ return phraseAvailable(k) && learned.has(k) && !hasReviewedToday(k); });
 }
 function updateHeardBtn(){
   var btn = document.getElementById('lp-heard-btn'), txt = document.getElementById('lp-heard-text');
@@ -5771,12 +5765,12 @@ function showListenFinish(){
   var txt = document.getElementById('lp-markall-text');
   if(btn){ btn.classList.remove('done'); btn.disabled = false; }
   if(keys.length){
-    if(sub) sub.textContent = listenQueue.length + ' cümle dinlendi. ' + keys.length + ' cümlenin bugünkü tekrarı henüz sayılmadı.';
+    if(sub) sub.textContent = listenHeard.length + ' cümle dinlendi. ' + keys.length + ' cümlenin bugünkü tekrarı henüz sayılmadı.';
     if(txt) txt.textContent = 'Hepsini Tekrar Say (' + keys.length + ')';
     if(btn) btn.style.display = '';
     var fp = document.getElementById('lp-finish-pick'); if(fp) fp.style.display = '';
   } else {
-    if(sub) sub.textContent = listenQueue.length + ' cümle dinlendi. Sayılacak tekrar kalmadı.';
+    if(sub) sub.textContent = listenHeard.length + ' cümle dinlendi. Sayılacak tekrar kalmadı.';
     if(btn) btn.style.display = 'none';
     var fp2 = document.getElementById('lp-finish-pick'); if(fp2) fp2.style.display = 'none';
   }
@@ -6107,6 +6101,26 @@ function smartRemaining(which,p){
   var done=which==='speak'?((prodLog[day]||{}).k||[]):(smartListenLog[day]||[]);
   return keys.filter(function(k){return !done.includes(k);});
 }
+// v63: Dinleme kaydı bugünkü planın bekleyen hafıza kartlarıyla kesişir.
+function smartHeardRepeats(p){
+  var heard=new Set(smartListenLog[dateKey()]||[]);
+  return smartRemaining('repeat',p).filter(function(k){
+    if(!heard.has(k)||!learned.has(k)) return false;
+    var r=getRep(k);
+    return r && (r.status==='td'||r.status==='ov');
+  });
+}
+function smartConfirmHeardRepeats(){
+  var keys=smartHeardRepeats(getSmartPlan());
+  if(!keys.length){renderSmartPlan();return;}
+  if(!window.confirm('Bugün dinlediğin '+keys.length+' planlı cümleyi hafıza tekrarı olarak sayalım mı? Sonraki tekrar tarihleri güncellenir.')) return;
+  var now=new Date().toISOString();
+  // Onaydan sonra güncel durumu yeniden kontrol et. Aynı gün iki kez sayılmaz.
+  keys=smartHeardRepeats(getSmartPlan());
+  keys.forEach(function(k){initRep(k);repData[k].steps.push(now);});
+  if(keys.length){save();refreshAfterRepeat();}
+  else renderSmartPlan();
+}
 function smartStart(which){
   var p=getSmartPlan(),remaining=smartRemaining(which,p),target=null;
   if(!remaining.length){ renderSmartPlan(); return; }
@@ -6166,7 +6180,16 @@ function renderSmartPlan(){
       (none?'':'<div class="smart-item-track" aria-hidden="true"><span style="width:'+pct+'%"></span></div>')+'</div>'+
       '<button type="button" aria-label="'+names[x.which]+': '+action+(done?'':' ('+x.left+' kalan)')+'" onclick="smartStart(&quot;'+x.which+'&quot;)" '+(done?'disabled':'')+'>'+action+'</button></div>';
   });
-  h+='</div><div class="smart-small">Yalnızca gerçekten yaptığın kartlar sayılır. Gün içinde planın sıfırlanmaz.</div>';
+  h+='</div>';
+  if(p.kind==='repeat'){
+    var heardRepeats=smartHeardRepeats(p);
+    if(heardRepeats.length){
+      h+='<div class="smart-heard63"><strong>'+heardRepeats.length+' planlı hafıza kartını bugün dinledin.</strong><p>Henüz hafıza tekrarı olarak sayılmadı.</p><button type="button" onclick="smartConfirmHeardRepeats()">Dinlediklerimi tekrar say ('+heardRepeats.length+')</button></div>';
+    }else if(smartRemaining('repeat',p).length){
+      h+='<div class="smart-small">Dinleme ayrı kaydedilir. Dinlediğin planlı kartları burada hafıza tekrarı olarak onaylayabilirsin.</div>';
+    }
+  }
+  h+='<div class="smart-small">Yalnızca gerçekten yaptığın kartlar sayılır. Gün içinde planın sıfırlanmaz.</div>';
   el.innerHTML=h;
   if(phraseReady) gbStudio.refresh(next<0?null:r[next].which,planned>0&&complete===planned);
 }
