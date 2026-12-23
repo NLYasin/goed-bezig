@@ -1,6 +1,14 @@
 # Goed Bezig değişiklik geçmişi
 
-## Son uygulama değişiklikleri
+## Ana uygulama · v55–v61
+
+[Ayrıntılı proje hafızası ve GitHub kaynakları](MEMORY.md)
+
+- [v61 · PR #5](https://github.com/NLYasin/goed-bezig/pull/5) — Kişiselleştirilebilir ana ekran, görsel ayarlar, haftalık karşılaştırmalar ve öğrenme yolu. v57–v60 çalışma başlıkları bu pakette birleşti.
+- [v56 · PR #4](https://github.com/NLYasin/goed-bezig/pull/4) — Günlük görev halkası, simgeler, kart ve liste düzenleri, yazı tipi seçimi.
+- [v55 · PR #3](https://github.com/NLYasin/goed-bezig/pull/3) — Sade, Sıcak, Canlı ve Klasik görünümler ile desen ayarı.
+
+## Önceki uygulama değişiklikleri
 
 - Ana ve Personal sürümlerinde mobil kart işlemleri sadeleştirildi. İkonlara erişilebilir adlar eklendi. Bugün çalıştıklarım penceresi klavye odağını açılışta Kapat düğmesine, kapanışta pencereyi açan düğmeye taşıyor.
 
