@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v63 · Günlük tekrar takibi</title>
+<title>Goed Bezig v64 · Bugünkü çalışmalarım</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -1938,6 +1938,13 @@ document.addEventListener('DOMContentLoaded',function(){
 .look-check input{width:19px;height:19px;accent-color:var(--cta)}
 </style>
 <style id="gb-plan-design">
+.quick64{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:8px;margin:12px 0 16px}
+.quick64 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:0;padding:10px 8px;cursor:pointer;background:var(--surface2,var(--card));border:1px solid var(--border);border-radius:var(--curve,12px);color:var(--text);font:inherit;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.quick64 .ic,#gb-week summary .ic{flex:none;color:var(--accent);width:1.25em;height:1.25em;vertical-align:middle}
+.quick64 button:hover{border-color:var(--accent)}
+#gb-week summary{cursor:pointer;line-height:1.5;font-weight:700;min-height:44px;padding:10px 0}
+#gb-start .gb-primary,.smart-step button{min-height:46px;white-space:normal;overflow-wrap:anywhere}
+.quick64 button:focus-visible,#gb-week summary:focus-visible,.tf-card-home .prog-card-title:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .plan-summary,.route-icon{display:none}
 [data-look] .plan-summary{display:flex;align-items:center;gap:1rem;margin:0 0 1rem}
 [data-look] .smart-overall,[data-look] .smart-head .pill,[data-look] .route-number{display:none}
@@ -2158,8 +2165,8 @@ document.addEventListener('DOMContentLoaded',function(){
   <button type="button" id="gb-more-btn" aria-expanded="false" aria-controls="gb-more-menu" onclick="gbToggleMore()"><svg class="ic" aria-hidden="true"><use href="#i-more-gb"/></svg>Diğer</button>
 </nav>
 <div class="gb-more-menu" id="gb-more-menu" hidden aria-label="Diğer bölümler">
-  <button type="button" onclick="gbCloseMore();openListenConfig('study')"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg>Dinleme</button>
-  <button type="button" onclick="gbGoTransform()"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Dönüştür</button>
+  <button type="button" onclick="gbCloseMore();openListenConfig('study')"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg>Dinleme ve Sesli Tekrar</button>
+  <button type="button" onclick="gbGoTransform()"><svg class="ic" aria-hidden="true"><use href="#i-adapt"/></svg>Dönüştür</button>
   <button type="button" data-gb-tab="learned" onclick="gbNavigate('learned')"><svg class="ic" aria-hidden="true"><use href="#i-circle-check"/></svg>Ezberlenenler</button>
   <button type="button" onclick="gbCloseMore();openSaved()"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Sonra bak</button>
   <button type="button" data-gb-tab="perm" onclick="gbNavigate('perm')"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Silinenler</button>
@@ -2211,7 +2218,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="panel" id="pn-learned">
     <div class="ph">
       <div><div class="ptitle"><svg class="ic c-green"><use href="#i-circle-check"/></svg>Ezberlenen Cümleler</div><div class="psub">✓ ile işaretlediğin cümleler — tekrar durumu ile</div></div>
-      <button class="btn btn-primary" style="margin-left:auto" onclick="openListenConfig()"><svg class="ic"><use href="#i-headphones"/></svg>Dinleme Modu</button>
+      <button class="btn btn-primary" style="margin-left:auto" onclick="openListenConfig()"><svg class="ic"><use href="#i-headphones"/></svg>Dinle ve tekrarla</button>
       <button class="btn btn-ghost" onclick="restoreAll()">Tümünü Geri Al</button>
     </div>
     <div id="calendar-summary"></div>
@@ -2221,7 +2228,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <!-- DİNLEME MODU — AYAR PANELİ -->
   <div class="listen-overlay" id="listen-config-overlay">
     <div class="listen-config-box">
-      <div class="listen-config-title"><svg class="ic c-accent"><use href="#i-headphones"/></svg>Dinleme Modu</div>
+      <div class="listen-config-title"><svg class="ic c-accent"><use href="#i-headphones"/></svg>Dinleme ve Sesli Tekrar</div>
 
       <div class="lc-section">
         <div class="lc-label">Kapsam</div>
@@ -2405,7 +2412,11 @@ document.addEventListener('DOMContentLoaded',function(){
         <button type="button" onclick="openSaved()"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Sonra bak</button>
         </div><details class="gb-guide"><summary>Nasıl çalışayım?</summary><p>Önce zamanı gelen tekrarları yap. Sonra bir kalıbı dinle, bakmadan söyle ve bir kelimesini değiştirerek yeniden kullan.</p></details>
       </section>
-      <section hidden id="gb-week" class="gb-box"></section>
+      <section hidden id="gb-week" class="gb-box">
+        <details><summary><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg> Haftalık gelişim</summary>
+          <div id="week-report64"></div>
+        </details>
+      </section>
       <section hidden id="gb-route" class="gb-box"></section>
       <section id="smart-plan-card" class="prog-card smart-plan-card" aria-labelledby="daily-plan-title">
         <h1 class="prog-card-title" id="daily-plan-title">Günlük planım</h1>
@@ -2414,8 +2425,8 @@ document.addEventListener('DOMContentLoaded',function(){
       <details class="focus-fold" id="focus-tools">
         <summary><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg>Serbest çalışma</summary>
     <div class="gb-quick">
-      <button type="button" onclick="openListenConfig('study')"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg>Dinleme ayarları</button>
-      <button type="button" onclick="gbGoTransform()"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Dönüştür seçenekleri</button>
+      <button type="button" onclick="openListenConfig('study')"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg>Dinle ve tekrarla</button>
+      <button type="button" onclick="gbGoTransform()"><svg class="ic" aria-hidden="true"><use href="#i-adapt"/></svg>Dönüştür seçenekleri</button>
       <button type="button" onclick="openSaved()"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Sonra bak</button>
     </div>
 
@@ -3211,7 +3222,13 @@ function gbNavigate(tab){
 function gbGoTransform(){
   gbNavigate('speak');
   var card=document.querySelector('.tf-card-home');
-  if(card) requestAnimationFrame(function(){card.scrollIntoView({block:'start',behavior:'auto'});});
+  if(card) requestAnimationFrame(function(){
+    if(!card.isConnected || curTab!=='speak')return;
+    var heading=card.querySelector('.prog-card-title')||card;
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    card.scrollIntoView({block:'start',behavior:'auto'});
+  });
 }
 document.addEventListener('click',function(e){
   var m=document.getElementById('gb-more-menu'),b=document.getElementById('gb-more-btn');
@@ -6155,9 +6172,9 @@ function renderSmartPlan(){
   var next=r.findIndex(function(x){return x.left>0;});
   var h='<div class="smart-kicker">'+escHtml(dateLabel)+'</div>'+
     '<div class="smart-head"><h1 id="daily-plan-title" class="prog-card-title">Günlük planım</h1><span class="pill">'+complete+'/'+planned+' bitti</span></div>'+
-    '<div class="smart-caption">'+(!planned?'Bugün için planlanmış görev yok.':next===-1?'Bugünkü planın tamamlandı. İstersen serbest çalışabilirsin.':'Kaldığın yerden devam et. Yaklaşık 15–20 dakikalık kişisel çalışma.')+'</div>'+
+    (!planned?'<div class="smart-caption">Bugün planlı görev yok. Serbest çalışabilirsin.</div>':'')+
     '<div class="smart-overall" role="progressbar" aria-label="Bugünkü plan" aria-valuenow="'+complete+'" aria-valuemin="0" aria-valuemax="'+Math.max(1,planned)+'"><span style="width:'+(planned?complete/planned*100:0)+'%"></span></div>';
-  var names={repeat:'Hafıza tekrarı',new:'Yeni kalıp',speak:'Sesli üretim',tf:'Dönüştür',listen:'Dinleme'};
+  var names={repeat:'Hafıza tekrarı',new:'Yeni kalıp',speak:'Sesli üretim',tf:'Dönüştür',listen:'Dinleme ve sesli tekrar'};
   var descriptions={repeat:'Zamanı gelen kartlar · 3 dk',new:'Yeni bir cümle · 3 dk',speak:'Hollandaca söyle · 5 dk',tf:'Yapıyı değiştir · 5 dk',listen:'Dinleyerek pekiştir · 3–5 dk'};
   var icons={repeat:'repeat',new:'book',speak:'microphone',tf:'adapt',listen:'headphones'};
   const totalTasks=r.reduce((n,x)=>n+x.total,0);
@@ -6166,18 +6183,22 @@ function renderSmartPlan(){
   if(totalTasks) h+='<div class="plan-summary"><div class="plan-ring" style="--portion:'+portion+'%"><b>%'+portion+'</b></div>'+
     '<div><strong>'+doneTasks+' / '+totalTasks+' görev tamamlandı</strong><small>'+
     (next<0?'Tüm bölümler bitti.':complete+' / '+planned+' bölüm bitti · Sırada '+names[r[next].which].toLocaleLowerCase('tr-TR'))+'</small></div></div>';
+  h+='<div class="quick64" role="group" aria-label="Serbest çalışma">'+
+    '<button type="button" onclick="openListenConfig(&quot;study&quot;)">'+ic('headphones')+'<span>Dinle ve tekrarla</span></button>'+
+    '<button type="button" onclick="gbGoTransform()">'+ic('adapt')+'<span>Dönüştür</span></button></div>';
   h+='<div class="smart-plan-rows">';
   r.forEach(function(x,i){
-    var done=x.left===0,none=x.total===0;
-    var label=none?'Bugün gerekli değil':done?'✓ '+x.total+'/'+x.total+' yapıldı':x.done+'/'+x.total+' yapıldı';
-    var action=none?'—':done?'Bitti':x.done?'Devam et':'Başla';
-    var pct=x.total?Math.min(100,x.done/x.total*100):100;
-    h+='<div class="smart-step'+(done?' smart-done':'')+(none?' smart-none':'')+(i===next?' smart-next':'')+'" data-task="'+x.which+'">'+
-      '<div class="smart-status" aria-hidden="true">'+(none?'–':done?ic('check'):ic(icons[x.which]))+'</div>'+
+    if(!x.total)return;
+    var done=x.left===0;
+    var label=done?'✓ '+x.total+'/'+x.total+' yapıldı':x.done+'/'+x.total+' yapıldı';
+    var action=done?'Bitti':x.done?'Devam et':'Başla';
+    var pct=Math.min(100,x.done/x.total*100);
+    h+='<div class="smart-step'+(done?' smart-done':'')+(i===next?' smart-next':'')+'" data-task="'+x.which+'">'+
+      '<div class="smart-status" aria-hidden="true">'+(done?ic('check'):ic(icons[x.which]))+'</div>'+
       '<div class="smart-step-text"><div class="smart-step-title">'+names[x.which]+'</div>'+
       '<div class="smart-step-desc">'+descriptions[x.which]+'</div>'+
       '<div class="smart-step-count">'+label+'</div>'+
-      (none?'':'<div class="smart-item-track" aria-hidden="true"><span style="width:'+pct+'%"></span></div>')+'</div>'+
+      '<div class="smart-item-track" aria-hidden="true"><span style="width:'+pct+'%"></span></div></div>'+
       '<button type="button" aria-label="'+names[x.which]+': '+action+(done?'':' ('+x.left+' kalan)')+'" onclick="smartStart(&quot;'+x.which+'&quot;)" '+(done?'disabled':'')+'>'+action+'</button></div>';
   });
   h+='</div>';
@@ -6189,9 +6210,9 @@ function renderSmartPlan(){
       h+='<div class="smart-small">Dinleme ayrı kaydedilir. Dinlediğin planlı kartları burada hafıza tekrarı olarak onaylayabilirsin.</div>';
     }
   }
-  h+='<div class="smart-small">Yalnızca gerçekten yaptığın kartlar sayılır. Gün içinde planın sıfırlanmaz.</div>';
+
   el.innerHTML=h;
-  if(phraseReady) gbStudio.refresh(next<0?null:r[next].which,planned>0&&complete===planned);
+  if(phraseReady) gbStudio.refresh(next<0?null:r[next].which,planned>0&&complete===planned,next<0?'':names[r[next].which],next<0?0:r[next].left);
 }
 
 function renderProgress(){
@@ -6499,6 +6520,7 @@ function showProfilePicker(){
 
 function selectProfile(name){
   if (activeProfile !== name) {
+    document.querySelector('#gb-week details').open=false;
     document.getElementById('process-lines').value = '';
     document.getElementById('process-message').textContent = '';
     document.getElementById('process-panel').open = false;
@@ -7592,7 +7614,7 @@ function renderSpeak(){
 
   // v35: Dönüştür
   if(learned.size) h += tfCardHtml();
-  else h += '<div class="prog-card tf-card-home"><div class="prog-card-title">'+ic('repeat')+'Dönüştür</div><div class="prog-card-desc">Önce Dersler bölümünde cümleleri ✓ ile işaretle. Dönüştür alıştırmaları öğrendiğin kalıplardan seçilir.</div><button class="btn btn-ghost" onclick="gbNavigate(&quot;study&quot;)">Derslere git</button></div>';
+  else h += '<div class="prog-card tf-card-home"><div class="prog-card-title">'+ic('adapt')+'Dönüştür</div><div class="prog-card-desc">Önce Dersler bölümünde cümleleri ✓ ile işaretle. Dönüştür alıştırmaları öğrendiğin kalıplardan seçilir.</div><button class="btn btn-ghost" onclick="gbNavigate(&quot;study&quot;)">Derslere git</button></div>';
 
   // 2) İlerleme
   if(base.length){
@@ -8602,7 +8624,7 @@ var TF_KIND_DESC = {
 function tfCardHtml(){
   var kind = tfPrefs.kind || 'kur', c = tfCounts(kind), qn = buildTfQueue(kind).length, st = tfTypeStats();
   var avail = {}; tfAllIds('kur').concat(tfZincirLocked()).forEach(function(id){ var v = tfVariant(id); if(v) avail[v[0]] = (avail[v[0]] || 0) + 1; });
-  var h = '<div class="prog-card tf-card-home"><div class="prog-card-title">' + ic('repeat') + 'Dönüştür</div>';
+  var h = '<div class="prog-card tf-card-home"><div class="prog-card-title">' + ic('adapt') + 'Dönüştür</div>';
   h += '<div class="tf-kinds" role="tablist">' + ['kur','geri','dinle'].map(function(k){
     var cc = tfCounts(k), n = cc.due + Math.min(cc.fresh, cc.newLeft);
     return '<button role="tab" aria-selected="' + (k === kind) + '" class="' + (k === kind ? 'on' : '') + '" onclick="setTfKind(\'' + k + '\')">' + TF_KIND_LABEL[k] + (n ? '<span>' + n + '</span>' : '') + '</button>';
@@ -9469,8 +9491,8 @@ const gbStudio=(()=>{
  }
  function report(){
   const a=week(0),b=week(7);
-  $('gb-week').innerHTML='<h2>'+ic('chart')+' Haftalık gelişim</h2>'+comparison('Çalışma süresi · dk',a.minutes,b.minutes)+comparison('Konuşma denemesi',a.speech,b.speech)+
-   (a.rated||b.rated?comparison('Akıcı olarak işaretlenen',a.fluent,b.fluent)+'<small>v61 ile kaydedilen denemeler. Son 7 gün '+a.fluent+'/'+a.rated+', önceki 7 gün '+b.fluent+'/'+b.rated+'.</small>':'')+
+  $('week-report64').innerHTML=comparison('Çalışma süresi · dk',a.minutes,b.minutes)+comparison('Konuşma denemesi',a.speech,b.speech)+
+   (a.rated||b.rated?comparison('Akıcı olarak işaretlenen',a.fluent,b.fluent)+'<small>Son 7 gün '+a.fluent+'/'+a.rated+', önceki 7 gün '+b.fluent+'/'+b.rated+'.</small>':'')+
    '<small>Süreye ortak çalışmalar da dahildir. Konuşma sayıları seçili profile aittir.</small>';
  }
  function goalLesson(){
@@ -9499,15 +9521,15 @@ const gbStudio=(()=>{
    hard.map(k=>'<button type="button" data-hard="'+escHtml(k)+'"><span lang="nl">'+escHtml(SMAP[k].nl)+'</span><small>'+(prodData[k].g==='t'?'Takıldım':'Yavaş')+' · '+(Number(prodData[k].studioStuck)||0)+' kez takıldım</small></button>').join('')+
    '</details><details><summary>Derslere göre ezber durumu</summary>'+items+'</details>';
  }
- function refresh(which,finished){
+ function refresh(which,finished,nextLabel,remaining){
   if(!activeProfile||!phraseReady)return;
   const n=Number(getMergedCount(dateKey()))||0, streak=calcStreak(),goal=Number(dailyGoal)||1;
   const back=Object.keys(phraseWork).filter(k=>phraseAvailable(k)&&phraseWork[k].stage!=='done'&&phraseWork[k].skipDay!==dateKey()).sort((a,b)=>phraseWork[b].u-phraseWork[a].u)[0];
-  const badge=finished?'Plan tamam':n>=goal?'Hedef tamam':streak>=3?streak+' günlük seri':'';
+  const badge=finished?'Günlük plan tamamlandı':n>=goal?'Yeni kalıp hedefi tamamlandı':'';
   const marker=activeProfile+dateKey()+badge;
-  $('gb-start').innerHTML='<h2>'+ic('target')+' Bugün</h2><div class="gb-score"><strong>'+n+' / '+goal+'</strong> günlük hedef · '+streak+' gün seri</div><progress max="'+goal+'" value="'+Math.min(goal,n)+'"></progress>'+
+  $('gb-start').innerHTML='<h2>'+ic('target')+' Bugün</h2><div class="gb-score"><strong>'+n+' / '+goal+'</strong> yeni kalıp · '+streak+' gün seri</div><progress aria-label="Günlük yeni kalıp hedefi" max="'+goal+'" value="'+Math.min(goal,n)+'"></progress>'+
   (badge?'<p class="gb-medal '+(marker!==last?'gb-earned':'')+'">'+ic('trophy')+' '+badge+'</p>':'')+
-  '<button class="gb-primary" type="button" '+(back?'data-resume="'+escHtml(back)+'"':which?'data-next="'+which+'"':'data-go="study"')+'>'+ic('play')+(back?' Yarım kalan kalıba dön':which?' Sıradaki göreve geç':' Dersleri aç')+'</button>';
+  '<button class="gb-primary" type="button" '+(back?'data-resume="'+escHtml(back)+'"':which?'data-next="'+which+'"':'data-go="study"')+'>'+ic('play')+(back?' Yarım kalan kalıba dön':which?' '+nextLabel+' · '+remaining+' kaldı':' Dersleri aç')+'</button>';
   last=marker;report();map();
  }
  function click(e){
@@ -9613,6 +9635,7 @@ sync();
  const allowed=['progress','study','learned','repeat','speak','settings','perm'], get=()=>curTab, key='studyPage65';
  const previous=switchTab;
  let moving=false;
+ const positions=new Map();
  function remember(replace){
   const page=get();
   if(!allowed.includes(page))return;
@@ -9624,14 +9647,16 @@ sync();
  }
  remember(true);
  switchTab=function(...args){
-  const before=get(),result=previous.apply(this,args);
+  const before=get();
+  if(activeProfile&&allowed.includes(before)&&before!==args[0])positions.set(activeProfile+'|'+before,window.scrollY);
+  const result=previous.apply(this,args);
   if(!moving&&before!==get())remember(false);
   return result;
  };
  window.addEventListener('popstate',e=>{
   const page=e.state?.[key];if(!allowed.includes(page)||page===get()||!activeProfile)return;
   moving=true;
-  try{switchTab(page);window.scrollTo(0,0);document.querySelector('[data-gb-tab="'+page+'"]')?.focus({preventScroll:true});}finally{moving=false}
+  try{switchTab(page);window.scrollTo({top:positions.get(activeProfile+'|'+page)||0,behavior:'instant'});document.querySelector('[data-gb-tab="'+page+'"]')?.focus({preventScroll:true});}finally{moving=false}
  });
 })();
 </script>
