@@ -21,3 +21,43 @@ assert.deepEqual(smartRemaining('repeat',plan),['b','c','d']);
 console.log('PASS actual heard, no skipped items, due-only confirmation, cancel, no double count, immediate plan refresh');
 `);
 run(assert,console);
+const checkHome = new Function('assert', 'return (async()=>{\n'+['ic','smartKeys','smartRemaining','smartHeardRepeats','smartConfirmHeardRepeats','hasReviewedToday','refreshAfterRepeat','renderSmartPlan','noteListenHeard','smartRecordListen'].map(extract).join('\n') + '\nasync '+extract('runListenLoop') + `
+ const activeProfile='test',phraseReady=true,curTab='progress',plan={kind:'repeat',due:['ok','skip','error'],listen:['ok'],transforms:[]};
+ const noop=()=>{},dateKey=(d=new Date())=>d.toISOString().slice(0,10),today=()=>new Date(),addDays=(d,n)=>new Date(d.getTime()+n*86400000);
+ const learned=new Set(plan.due),repData=Object.fromEntries(plan.due.map(k=>[k,{steps:[]}]));
+ const smartListenLog={},prodLog={},tfData={},getSmartPlan=()=>plan,getRep=()=>({status:'td'}),phraseAvailable=()=>true,prodEligible=()=>true;
+ const card={},document={getElementById:()=>card,hidden:false},window={confirm:()=>true},escHtml=x=>x;
+ let next;
+ const gbStudio={refresh:(...args)=>{next=args}};
+ const initRep=noop,save=noop,keepScroll=fn=>fn(),renderRepeat=noop,refreshStudyIfVisible=noop;
+ const listenQueue=plan.due,listenHeard=[],listenSettings={repeat:1,pauseMs:0},listenCustomQueue=true,listenPaused=false;
+ const SMAP=Object.fromEntries(plan.due.map(nl=>[nl,{nl}]));
+ const updateListenPlayerUI=noop,updateMediaSession=noop,setWaveActive=noop,prepareNextListenAudio=noop,updateHeardBtn=noop,saveSmartLocal=noop,scheduleCloudSync=noop,showListenFinish=noop,hardStopListenAudio=noop,EDGE_TTS_VOICE='test';
+ let listenRunToken=1,listenIndex=0;
+ async function speakQueued(key){
+   if(key==='skip'){listenRunToken++;return false}
+   if(key==='error')throw Error('audio unavailable');
+   return true;
+ }
+ await runListenLoop(1);
+ listenIndex=2;
+ await runListenLoop(2);
+ assert.deepEqual(listenHeard,['ok']);
+ renderSmartPlan();
+ assert.match(card.innerHTML,/gbGoTransform/);
+ assert.match(card.innerHTML,/openListenConfig/);
+ assert.match(card.innerHTML,/smartConfirmHeardRepeats/);
+ assert.deepEqual(next,['repeat',false,'Hafıza tekrarı',3]);
+ smartConfirmHeardRepeats();
+ assert.equal(next[3],2);
+ assert.doesNotMatch(card.innerHTML,/smartConfirmHeardRepeats/);
+ assert.deepEqual(plan.due.map(k=>repData[k].steps.length),[1,0,0]);
+ plan.due=['ok'];renderSmartPlan();assert.equal(next[1],true);
+ plan.due=[];plan.listen=[];renderSmartPlan();
+ assert.match(card.innerHTML,/gbGoTransform/);
+ assert.doesNotMatch(card.innerHTML,/data-task=/);
+ assert.equal(next[1],false);
+ console.log('PASS home shortcuts, replay, skip, audio failure, confirmation, counter and empty plan');
+})();
+`);
+checkHome(assert).catch(error=>{console.error(error);process.exitCode=1});
