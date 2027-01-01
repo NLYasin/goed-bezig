@@ -21,11 +21,11 @@ assert.deepEqual(smartRemaining('repeat',plan),['b','c','d']);
 console.log('PASS actual heard, no skipped items, due-only confirmation, cancel, no double count, immediate plan refresh');
 `);
 run(assert,console);
-const checkHome = new Function('assert', 'return (async()=>{\n'+['ic','smartKeys','smartRemaining','smartHeardRepeats','smartConfirmHeardRepeats','hasReviewedToday','refreshAfterRepeat','renderSmartPlan','noteListenHeard','smartRecordListen'].map(extract).join('\n') + '\nasync '+extract('runListenLoop') + `
+const checkHome = new Function('assert', 'return (async()=>{\n'+['ic','smartActual65','smartProgress65','smartKeys','smartRemaining','smartHeardRepeats','smartConfirmHeardRepeats','hasReviewedToday','refreshAfterRepeat','renderSmartPlan','noteListenHeard','smartRecordListen'].map(extract).join('\n') + '\nasync '+extract('runListenLoop') + `
  const activeProfile='test',phraseReady=true,curTab='progress',plan={kind:'repeat',due:['ok','skip','error'],listen:['ok'],transforms:[]};
  const noop=()=>{},dateKey=(d=new Date())=>d.toISOString().slice(0,10),today=()=>new Date(),addDays=(d,n)=>new Date(d.getTime()+n*86400000);
  const learned=new Set(plan.due),repData=Object.fromEntries(plan.due.map(k=>[k,{steps:[]}]));
- const smartListenLog={},prodLog={},tfData={},getSmartPlan=()=>plan,getRep=()=>({status:'td'}),phraseAvailable=()=>true,prodEligible=()=>true;
+ const smartListenLog={},prodLog={},tfData={},getSmartPlan=()=>plan,getRep=()=>({status:'td'}),phraseAvailable=()=>true,prodEligible=()=>true,tfVariant=()=>true,tfParse=id=>({key:id.split('_')[0]});
  const card={},document={getElementById:()=>card,hidden:false},window={confirm:()=>true},escHtml=x=>x;
  let next;
  const gbStudio={refresh:(...args)=>{next=args}};
@@ -55,9 +55,30 @@ const checkHome = new Function('assert', 'return (async()=>{\n'+['ic','smartKeys
  plan.due=['ok'];renderSmartPlan();assert.equal(next[1],true);
  plan.due=[];plan.listen=[];renderSmartPlan();
  assert.match(card.innerHTML,/gbGoTransform/);
- assert.doesNotMatch(card.innerHTML,/data-task=/);
+ assert.match(card.innerHTML,/data-task="listen"/);
  assert.equal(next[1],false);
+ // Work from outside the frozen plan counts towards the same goal.
+ plan.listen=['planned1','planned2','planned3','ok'];
+ plan.transforms=['planned_0','planned_1'];
+ plan.speak=['planned1','planned2'];
+ const day=dateKey();
+ smartListenLog[day]=Array.from({length:40},(_,i)=>'heard'+i);
+ smartListenLog[day].push('heard0');
+ tfData.other_0={t:Date.now()};tfData.other_1={t:Date.now()};
+ prodLog[day]={k:['free1','free2','free1']};
+ assert.equal(smartActual65('listen'),40);
+ assert.equal(smartActual65('tf'),2);
+ assert.equal(smartActual65('speak'),2);
+ assert.equal(smartProgress65('listen',plan).left,0);
+ assert.equal(smartProgress65('speak',plan).left,0);
+ assert.equal(smartProgress65('tf',plan).left,0);
+ renderSmartPlan();assert.match(card.innerHTML,/Bugün 40 farklı kalıp/);assert.match(card.innerHTML,/Bugün 2 farklı alıştırma/);
  console.log('PASS home shortcuts, replay, skip, audio failure, confirmation, counter and empty plan');
 })();
 `);
 checkHome(assert).catch(error=>{console.error(error);process.exitCode=1});
+
+// Navigation regression: exercise and tab history, including a two-level listening flow.
+const navStart=html.indexOf('(()=>{\n const tabs=');assert(navStart>=0);
+const nav=html.slice(navStart,html.indexOf('</script>',navStart));
+new Function('assert',"const map=new Map(),id=k=>{if(!map.has(k)){let c=new Set();map.set(k,{classList:{contains:x=>c.has(x),add:x=>c.add(x),remove:x=>c.delete(x)}})}return map.get(k)};\nlet activeProfile='A',curTab='progress',focusMode='home',focusKey=null,quickMode=false,todayDialog={open:false};\nconst document={getElementById:id,querySelector:()=>null};\nconst noop=()=>{},stopCurrentAudio=noop,renderProgress=()=>renderPhraseScreen();\nlet listener;const window={scrollY:0,scrollTo(opts){this.scrollY=opts.top},addEventListener(_,fn){listener=fn}};\nlet cursor=0,items=[{}];const history={get state(){return items[cursor]},replaceState(s){items[cursor]=s},pushState(s){items.splice(++cursor);items[cursor]=s},back(){if(cursor>0)listener({state:items[--cursor]})}};const setTimeout=noop;\nfunction switchTab(t){curTab=t;window.scrollY=0}\nconst open=k=>()=>id(k).classList.add('show'),close=k=>()=>id(k).classList.remove('show');\nlet openListenConfig=open('listen-config-overlay'),startListenMode=()=>{close('listen-config-overlay')();open('listen-player-overlay')()},closeListenConfig=close('listen-config-overlay'),finishListenMode=close('listen-player-overlay'),stopListenMode=()=>finishListenMode();\nlet startSpeak=open('sp-overlay'),closeSpeak=close('sp-overlay'),startTf=open('tf-overlay'),closeTf=close('tf-overlay'),openSaved=open('sv-overlay'),closeSaved=close('sv-overlay'),openToday=()=>todayDialog.open=true,closeToday=()=>todayDialog.open=false;\nlet renderPhraseScreen=noop,openPhrase=()=>{focusMode='work';switchTab('progress');renderPhraseScreen()},enterQuickMode=()=>{quickMode=true;switchTab('repeat')},exitQuickMode=()=>quickMode=false;\nlet showProfilePicker=()=>id('profile-picker').classList.remove('hide'),selectProfile=name=>{activeProfile=name;id('profile-picker').classList.add('hide');switchTab('progress')};\nid('profile-picker').classList.add('hide');\n"+nav+"\nfor(const [openView,overlay] of [[startSpeak,'sp-overlay'],[startTf,'tf-overlay'],[openSaved,'sv-overlay']]){openView();assert(id(overlay).classList.contains('show'));history.back();assert(!id(overlay).classList.contains('show'));assert.equal(curTab,'progress')}\nopenToday();history.back();assert(!todayDialog.open);\nopenListenConfig();startListenMode();history.back();assert(!id('listen-player-overlay').classList.contains('show'));assert(id('listen-config-overlay').classList.contains('show'));history.back();assert(!id('listen-config-overlay').classList.contains('show'));\nopenListenConfig();startListenMode();stopListenMode();assert(id('listen-config-overlay').classList.contains('show'));closeListenConfig();assert(!id('listen-config-overlay').classList.contains('show'));\nswitchTab('study');window.scrollY=400;openPhrase();assert.equal(curTab,'progress');history.back();assert.equal(curTab,'study');assert.equal(focusMode,'home');assert.equal(window.scrollY,400);\nenterQuickMode();history.back();assert.equal(curTab,'study');assert(!quickMode);\nshowProfilePicker();history.back();assert(id('profile-picker').classList.contains('hide'));\nhistory.back();assert.equal(curTab,'progress');\nconsole.log('PASS native back: tab, phrase, quick practice, speak, transform, saved, today, listen options/player, profile and explicit close')\n")(assert);
