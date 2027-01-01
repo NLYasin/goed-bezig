@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Goed Bezig v64 · Bugünkü çalışmalarım</title>
+<title>Goed Bezig v65 · Bugünkü çalışmalarım</title>
 
 <!-- PWA: Manifest -->
 <link rel="manifest" href="manifest.json">
@@ -4933,25 +4933,9 @@ function hardStopListenAudio(){
 // v42 — Dinleme ekranları tarayıcı geçmişine kaydedilir.
 // Android geri tuşu/iOS tarayıcı geri düğmesi önce uygulama içi ekrana döner.
 var listenNavReady = false;
-function initListenNavigation(){
-  if(listenNavReady) return;
-  listenNavReady = true;
-  try{
-    history.replaceState(Object.assign({}, history.state || {}, {gbListenNav:'base'}), '');
-  }catch(e){}
-  window.addEventListener('popstate', function(ev){
-    var target=(ev.state && ev.state.gbListenNav) || 'base';
-    if(document.getElementById('listen-player-overlay').classList.contains('show')){
-      // Geri tuşu uygulamadan çıkarmadan önce oynatıcıyı sonlandırır.
-      finishListenMode();
-    }
-    document.getElementById('listen-config-overlay').classList.toggle('show',target==='config');
-  });
-}
-function pushListenNavigation(target){
-  initListenNavigation();
-  try{ history.pushState(Object.assign({},history.state || {},{gbListenNav:target}), ''); }catch(e){}
-}
+// Navigation is centralized below for all tabs and practice screens.
+function initListenNavigation(){}
+function pushListenNavigation(target){}
 function openListenConfig(context){
   listenContext = context || 'learned';
   populateListenLessonSelect();
@@ -4973,7 +4957,7 @@ function openListenConfig(context){
 }
 function closeListenConfig(){
   document.getElementById('listen-config-overlay').classList.remove('show');
-  if(history.state && history.state.gbListenNav==='config') history.back();
+
 }
 
 function setListenScope(scope){
@@ -5471,7 +5455,7 @@ function requestCloseListen(){
 
 function stopListenMode(){
   finishListenMode();
-  if(history.state && history.state.gbListenNav==='player') history.back();
+
 }
 function finishListenMode(){
   clearListenPrefetch();
@@ -6121,8 +6105,8 @@ function smartRemaining(which,p){
 // v63: Dinleme kaydı bugünkü planın bekleyen hafıza kartlarıyla kesişir.
 function smartHeardRepeats(p){
   var heard=new Set(smartListenLog[dateKey()]||[]);
-  return smartRemaining('repeat',p).filter(function(k){
-    if(!heard.has(k)||!learned.has(k)) return false;
+  return Array.from(heard).filter(function(k){
+    if(!phraseAvailable(k)||!learned.has(k)||hasReviewedToday(k)) return false;
     var r=getRep(k);
     return r && (r.status==='td'||r.status==='ov');
   });
@@ -6130,7 +6114,7 @@ function smartHeardRepeats(p){
 function smartConfirmHeardRepeats(){
   var keys=smartHeardRepeats(getSmartPlan());
   if(!keys.length){renderSmartPlan();return;}
-  if(!window.confirm('Bugün dinlediğin '+keys.length+' planlı cümleyi hafıza tekrarı olarak sayalım mı? Sonraki tekrar tarihleri güncellenir.')) return;
+  if(!window.confirm('Bugün dinlediğin '+keys.length+' zamanı gelen cümleyi hafıza tekrarı olarak sayalım mı? Sonraki tekrar tarihleri güncellenir.')) return;
   var now=new Date().toISOString();
   // Onaydan sonra güncel durumu yeniden kontrol et. Aynı gün iki kez sayılmaz.
   keys=smartHeardRepeats(getSmartPlan());
@@ -6138,8 +6122,29 @@ function smartConfirmHeardRepeats(){
   if(keys.length){save();refreshAfterRepeat();}
   else renderSmartPlan();
 }
+// Daily totals use the same logs regardless of the screen where a task was done.
+function smartActual65(which){
+ var day=dateKey(), keys=[];
+ if(which==='repeat') keys=Array.from(learned).filter(k=>hasReviewedToday(k));
+ else if(which==='new') keys=Array.from(learned).filter(k=>repData[k]?.at && dateKey(new Date(repData[k].at))===day);
+ else if(which==='speak') keys=(prodLog[day]||{}).k||[];
+ else if(which==='tf') keys=Object.keys(tfData).filter(id=>tfData[id]?.t && dateKey(new Date(tfData[id].t))===day);
+ else keys=smartListenLog[day]||[];
+ return new Set(keys).size;
+}
+function smartProgress65(which,p){
+ var total=smartKeys(which,p).length;
+ var actual=smartActual65(which);
+ var left=Math.max(0,total-actual);
+ return {which,total,actual,left,done:total-left};
+}
+function smartOpen65(which){
+ if(which==='listen')openListenConfig('study');
+ else if(which==='tf')gbGoTransform();
+ else gbNavigate(which==='new'?'study':which==='speak'?'speak':'repeat');
+}
 function smartStart(which){
-  var p=getSmartPlan(),remaining=smartRemaining(which,p),target=null;
+  var p=getSmartPlan(),remaining=smartRemaining(which,p).slice(0,smartProgress65(which,p).left),target=null;
   if(!remaining.length){ renderSmartPlan(); return; }
   if(which==='repeat'){
     enterQuickMode(remaining);
@@ -6161,11 +6166,7 @@ function smartStart(which){
 function renderSmartPlan(){
   var el=document.getElementById('smart-plan-card'); if(!el||!activeProfile) return;
   var p=getSmartPlan(),parts=[p.kind==='repeat'?'repeat':'new','speak','tf','listen'];
-  var r=parts.map(function(which){
-    var total=smartKeys(which,p).length;
-    var left=smartRemaining(which,p).length;
-    return {which:which,total:total,left:left,done:Math.max(0,total-left)};
-  });
+  var r=parts.map(which=>smartProgress65(which,p));
   var complete=r.filter(function(x){return x.total>0&&x.left===0;}).length;
   var planned=r.filter(function(x){return x.total>0;}).length;
   var dateLabel=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
@@ -6188,26 +6189,27 @@ function renderSmartPlan(){
     '<button type="button" onclick="gbGoTransform()">'+ic('adapt')+'<span>Dönüştür</span></button></div>';
   h+='<div class="smart-plan-rows">';
   r.forEach(function(x,i){
-    if(!x.total)return;
     var done=x.left===0;
-    var label=done?'✓ '+x.total+'/'+x.total+' yapıldı':x.done+'/'+x.total+' yapıldı';
-    var action=done?'Bitti':x.done?'Devam et':'Başla';
-    var pct=Math.min(100,x.done/x.total*100);
-    h+='<div class="smart-step'+(done?' smart-done':'')+(i===next?' smart-next':'')+'" data-task="'+x.which+'">'+
-      '<div class="smart-status" aria-hidden="true">'+(done?ic('check'):ic(icons[x.which]))+'</div>'+
+    var label='Bugün '+x.actual+' farklı '+(x.which==='tf'?'alıştırma':'kalıp')+(x.total?' · Hedef '+x.done+'/'+x.total:' · Planlı hedef yok');
+    if(x.which==='new')label+=' · '+smartActual65('repeat')+' hafıza tekrarı';
+    if(x.which==='repeat')label+=' · '+smartActual65('new')+' yeni kalıp';
+    var action=done?'Aç':x.done?'Devam et':'Başla';
+    var pct=x.total?Math.min(100,x.done/x.total*100):0;
+    h+='<div class="smart-step'+(done&&x.total?' smart-done':'')+(i===next?' smart-next':'')+'" data-task="'+x.which+'">'+
+      '<div class="smart-status" aria-hidden="true">'+(done&&x.total?ic('check'):ic(icons[x.which]))+'</div>'+
       '<div class="smart-step-text"><div class="smart-step-title">'+names[x.which]+'</div>'+
       '<div class="smart-step-desc">'+descriptions[x.which]+'</div>'+
       '<div class="smart-step-count">'+label+'</div>'+
       '<div class="smart-item-track" aria-hidden="true"><span style="width:'+pct+'%"></span></div></div>'+
-      '<button type="button" aria-label="'+names[x.which]+': '+action+(done?'':' ('+x.left+' kalan)')+'" onclick="smartStart(&quot;'+x.which+'&quot;)" '+(done?'disabled':'')+'>'+action+'</button></div>';
+      '<button type="button" aria-label="'+names[x.which]+': '+action+(done?'':' ('+x.left+' kalan)')+'" onclick="'+(done?'smartOpen65':'smartStart')+'(&quot;'+x.which+'&quot;)">'+action+'</button></div>';
   });
   h+='</div>';
-  if(p.kind==='repeat'){
+  {
     var heardRepeats=smartHeardRepeats(p);
     if(heardRepeats.length){
-      h+='<div class="smart-heard63"><strong>'+heardRepeats.length+' planlı hafıza kartını bugün dinledin.</strong><p>Henüz hafıza tekrarı olarak sayılmadı.</p><button type="button" onclick="smartConfirmHeardRepeats()">Dinlediklerimi tekrar say ('+heardRepeats.length+')</button></div>';
-    }else if(smartRemaining('repeat',p).length){
-      h+='<div class="smart-small">Dinleme ayrı kaydedilir. Dinlediğin planlı kartları burada hafıza tekrarı olarak onaylayabilirsin.</div>';
+      h+='<div class="smart-heard63"><strong>'+heardRepeats.length+' zamanı gelen hafıza kartını bugün dinledin.</strong><p>Henüz hafıza tekrarı olarak sayılmadı.</p><button type="button" onclick="smartConfirmHeardRepeats()">Dinlediklerimi tekrar say ('+heardRepeats.length+')</button></div>';
+    }else if(p.kind==='repeat'&&smartRemaining('repeat',p).length){
+      h+='<div class="smart-small">Dinleme ayrı kaydedilir. Dinlediğin, zamanı gelen kartları burada hafıza tekrarı olarak onaylayabilirsin.</div>';
     }
   }
 
@@ -9632,31 +9634,103 @@ el('looks65').parentElement.addEventListener('change',sync);
 sync();
 })();
 (()=>{
- const allowed=['progress','study','learned','repeat','speak','settings','perm'], get=()=>curTab, key='studyPage65';
- const previous=switchTab;
- let moving=false;
- const positions=new Map();
- function remember(replace){
-  const page=get();
-  if(!allowed.includes(page))return;
+ const tabs=['progress','study','learned','repeat','speak','settings','perm'];
+ const positions=new Map(), id=k=>document.getElementById(k);
+ const visible=k=>id(k).classList.contains('show');
+ const states={
+  speak:()=>visible('sp-overlay'),tf:()=>visible('tf-overlay'),saved:()=>visible('sv-overlay'),
+  today:()=>todayDialog.open,config:()=>visible('listen-config-overlay'),player:()=>visible('listen-player-overlay'),
+  phrase:()=>focusMode!=='home'&&curTab==='progress',quick:()=>quickMode&&curTab==='repeat',
+  profile:()=>!!activeProfile&&!id('profile-picker').classList.contains('hide')
+ };
+ const closers={speak:closeSpeak,tf:closeTf,saved:closeSaved,today:closeToday,config:closeListenConfig,player:finishListenMode,
+  phrase:()=>{stopCurrentAudio();focusMode='home';focusKey=null;renderProgress();},
+  quick:exitQuickMode,profile:()=>id('profile-picker').classList.add('hide')};
+ const tabSwitch=switchTab;
+ let busy=0, pending=false;
+ const active=()=>{for(const key of ['profile','today','saved','tf','speak','player','config','phrase','quick'])if(states[key]())return key;return ''};
+ function write(view,replace=false){
   try{
-   const state={...history.state,[key]:page};
+   const state={...history.state,studyPage65:curTab,gbProfile65:activeProfile,gbView65:view,gbListenNav:'base'};
    if(replace)history.replaceState(state,'');
-   else if(history.state?.[key]!==page)history.pushState(state,'');
-  }catch{}
+   else history.pushState(state,'');
+  }catch(e){}
  }
- remember(true);
- switchTab=function(...args){
-  const before=get();
-  if(activeProfile&&allowed.includes(before)&&before!==args[0])positions.set(activeProfile+'|'+before,window.scrollY);
-  const result=previous.apply(this,args);
-  if(!moving&&before!==get())remember(false);
+ function capture(){if(activeProfile)positions.set(activeProfile+'|'+curTab,window.scrollY);}
+ function back(){
+  if(!pending){pending=true;history.back();setTimeout(()=>{pending=false},500);}
+ }
+ function opening(fn,view){
+  return function(...args){
+   if(busy)return fn.apply(this,args);
+   const before=active(),oldTab=curTab;
+   capture();busy++;
+   try{return fn.apply(this,args);}
+   finally{
+    busy--;
+    if(active()===view&&(before!==view||oldTab!==curTab))write(view);
+   }
+  };
+ }
+ function closing(fn,view){
+  return function(...args){
+   const was=states[view]();
+   const result=fn.apply(this,args);
+   if(!busy&&was&&!states[view]()&&history.state?.gbView65===view)back();
+   return result;
+  };
+ }
+ openListenConfig=opening(openListenConfig,'config');
+ startListenMode=opening(startListenMode,'player');
+ closeListenConfig=closing(closeListenConfig,'config');
+ stopListenMode=closing(stopListenMode,'player');
+ startSpeak=opening(startSpeak,'speak'); closeSpeak=closing(closeSpeak,'speak');
+ startTf=opening(startTf,'tf'); closeTf=closing(closeTf,'tf');
+ openSaved=opening(openSaved,'saved'); closeSaved=closing(closeSaved,'saved');
+ openToday=opening(openToday,'today'); closeToday=closing(closeToday,'today');
+ openPhrase=opening(openPhrase,'phrase');
+ enterQuickMode=opening(enterQuickMode,'quick'); exitQuickMode=closing(exitQuickMode,'quick');
+ showProfilePicker=opening(showProfilePicker,'profile');
+ const select=selectProfile;
+ selectProfile=function(...args){
+  busy++;try{return select.apply(this,args);}finally{busy--;write('',true);}
+ };
+ const render=renderPhraseScreen;
+ renderPhraseScreen=function(...args){
+  const result=render.apply(this,args);
+  if(!busy&&history.state?.gbView65==='phrase'&&!states.phrase())back();
   return result;
  };
- window.addEventListener('popstate',e=>{
-  const page=e.state?.[key];if(!allowed.includes(page)||page===get()||!activeProfile)return;
-  moving=true;
-  try{switchTab(page);window.scrollTo({top:positions.get(activeProfile+'|'+page)||0,behavior:'instant'});document.querySelector('[data-gb-tab="'+page+'"]')?.focus({preventScroll:true});}finally{moving=false}
+ switchTab=function(tab){
+  const before=curTab,view=active();
+  if(!busy&&before!==tab){
+   capture();busy++;
+   try{if(view==='phrase'||view==='quick')closers[view]();return tabSwitch(tab);}
+   finally{busy--;write('');}
+  }
+  return tabSwitch(tab);
+ };
+ write(active(),true);
+ window.addEventListener('popstate',event=>{
+  pending=false;
+  if(!activeProfile)return;
+  const state=event.state||{},view=active();
+  const valid=state.gbProfile65===activeProfile;
+  const target=valid&&tabs.includes(state.studyPage65)?state.studyPage65:'progress';
+  const wanted=valid?state.gbView65||'':'';
+  busy++;
+  try{
+   if(view&&view!==wanted)closers[view]();
+   if(curTab!==target)tabSwitch(target);
+   // Returning from playback to its options must not restart audio.
+   if(wanted==='config'&&!active())id('listen-config-overlay').classList.add('show');
+   // Closed exercise sessions are never silently recreated by Forward.
+   if(wanted!==active())write(active(),true);
+   if(!active()){
+    window.scrollTo({top:positions.get(activeProfile+'|'+curTab)||0,behavior:'instant'});
+    document.querySelector('[data-gb-tab="'+curTab+'"]')?.focus({preventScroll:true});
+   }
+  }finally{busy--;}
  });
 })();
 </script>
