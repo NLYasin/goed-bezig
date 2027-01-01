@@ -8,12 +8,20 @@ Hollandaca kalıpları dinlemek, ezberlemek, sesli üretmek ve aralıklı tekrar
 | Kayıtlar | Profil ve Firebase eşitlemesi | Cihazda tek yerel profil |
 | Ses | Çevrimiçi ses hizmeti | Paylaşılan Edge TTS hizmeti |
 | Kurulum ve çevrimdışı kullanım | [manifest.json](manifest.json), [sw.js](sw.js) | [personal/manifest.json](personal/manifest.json), [personal/sw.js](personal/sw.js) |
-| Ekrandaki sürüm | v64 | v54 Personal |
-| Uygulama önbelleği | `goed-bezig-v64-gunluk` | `goed-bezig-personal-v58-vaste-voorzetsels` |
+| Ekrandaki sürüm | v65 | v54 Personal |
+| Uygulama önbelleği | `goed-bezig-v65-geri-gunluk` | `goed-bezig-personal-v58-vaste-voorzetsels` |
 
 Ana uygulamada Ayarlar → Tasarım stili bölümünden Sade (varsayılan), Sıcak, Canlı veya Klasik seçilebilir. Klasik önceki görünümü geri getirir. Stil ve desen tercihi tarayıcıya özeldir ve profiller arasında paylaşılır.
 
 Günlük plan halkası, tüm bölümlerdeki tamamlanan görev sayısını toplam görev sayısına böler. Bölüm sayısı ayrıca gösterilir. Ayarlar → Tasarım stili altında kartlar veya kısa liste, başlık ve kalıp yazısı ve yazı stilleri seçilebilir. Klasik görünüm bu seçenekleri geçici olarak devre dışı bırakır.
+
+## v65 · Geri tuşu ve günlük çalışma bağlantısı
+
+Günlük plan hedefleri gün başında sabit kalır. Kartlar hangi ekranda çalışılırsa çalışılsın ilgili günlük hedefe katkı sağlar. Her satır gerçek farklı kart/alıştırma sayısını ve hedefte tamamlanan sayıyı ayrı gösterir. Aynı kartın tekrarlı dinlenmesi bir farklı kalıp olarak sayılır. Dinleme, sadece gerçekten oynatılan kalıpları kaydeder. Hafıza tekrarı için kullanıcı onayı korunur; plan dışında dinlenen zamanı gelen kartlar da onaylanabilir.
+
+Tarayıcı geri tuşu konuşma, dönüştür, dinleme oynatıcı ve seçenekleri, kayıtlı kartlar, bugünkü kayıtlar, hızlı tekrar ve kalıp çalışma ekranlarından çıkar. Oynatıcıdan geri dönüş sesi durdurur, dinlenen kartların kaydı korunur. Başka oturumlar ileri tuşuyla otomatik başlatılmaz.
+
+`node check-daily-repeat.cjs` ile 40 plan dışı dinleme, plan dışı dönüştürme ve konuşma, atlanan/hatalı ses, tekrar onayı ve ekran geçmişini kontrol et. Telefonda dinleme seçenekleri → oynatıcı → geri → seçenekler → geri akışını ve farklı sekmelerden çalışıp Bugün ekranına dönüşü dene.
 
 ## v64 günlük plan
 
